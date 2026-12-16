@@ -413,3 +413,58 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', run);
 })();
+
+/* Version 4 motion (client, 2026-12-16): sections arrive once as they enter the screen, two
+   section pictures drift a few pixels with the scroll, and a thin line shows reading progress.
+   Nothing is hidden without JavaScript, and nothing moves when the visitor asked for less motion. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var run = function () {
+    var groups = ['.sc-grid > li', '.tc-grid > li', '.ap-grid > .ap-item', '.posts > li', '.local-list > li', '.visite .steps > li',
+      '.offer-grid > li', '.ql-rows > .ql-row', '.faq-list > details', '.urg-acts-in > *', '.gallery > figure', '.loc-grid > .loc'];
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    var vh = window.innerHeight;
+    var add = function (el, cls, i) {
+      if (el.classList.contains('rv') || el.classList.contains('rv-pic')) return;
+      if (el.getBoundingClientRect().top < vh * 0.9) return;   // already on screen: leave it alone
+      el.style.setProperty('--i', i || 0); el.classList.add(cls); io.observe(el);
+    };
+    groups.forEach(function (sel) {
+      var byParent = new Map();
+      document.querySelectorAll(sel).forEach(function (el) {
+        var n = byParent.get(el.parentNode) || 0; byParent.set(el.parentNode, n + 1); add(el, 'rv', Math.min(n, 5));
+      });
+    });
+    document.querySelectorAll('main .sec-head, main .local-txt > h2, main .visite-txt > h2, .close-in, .urgband-in, .tarif-note-in').forEach(function (el) { add(el, 'rv', 0); });
+    document.querySelectorAll('.local-pic, .visite-pic').forEach(function (el) { add(el, 'rv-pic', 0); el.setAttribute('data-drift', ''); });
+
+    var bar = document.createElement('div'); bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    var drifts = [].slice.call(document.querySelectorAll('[data-drift]')), tick = false;
+    var frame = function () {
+      tick = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--read', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      drifts.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var t = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;   // -0.5 .. 0.5 across the screen
+        el.style.setProperty('--drift', (Math.max(-1, Math.min(1, t)) * -14).toFixed(1) + 'px');
+      });
+    };
+    // Second way in, beside the observer: on scroll, anything that has reached the screen is shown.
+    // It keeps content from staying hidden where the observer is late or paused.
+    var showReached = function () {
+      var lim = window.innerHeight * 0.94;
+      document.querySelectorAll('.rv:not(.rv-in), .rv-pic:not(.rv-in)').forEach(function (el) {
+        if (el.getBoundingClientRect().top < lim) { el.classList.add('rv-in'); io.unobserve(el); }
+      });
+    };
+    window.addEventListener('scroll', function () { showReached(); if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+    window.addEventListener('resize', showReached, { passive: true });
+    frame();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
