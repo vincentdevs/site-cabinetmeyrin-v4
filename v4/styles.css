@@ -2538,8 +2538,8 @@ html body .menu .has-sub .sub-btn:not(#_)::after { left: 50% !important; top: 50
 .rv-pic { clip-path: inset(0 0 12% 0 round var(--r-img)); opacity: 0; transition: clip-path .9s var(--ease), opacity .6s var(--ease); }
 .rv-pic.rv-in { clip-path: inset(0 0 0 0 round var(--r-img)); opacity: 1; }
 [data-drift] img { transform: scale(1.08) translateY(var(--drift, 0px)); will-change: transform; }
-.tc-pic, .disc { transition: box-shadow var(--t) var(--ease), transform var(--t) var(--ease); }
-.tc a:hover .tc-pic { box-shadow: 0 0 0 4px var(--sky); transform: translateY(-3px); }
+.tc-pic, .disc { transition: transform var(--t) var(--ease); }
+.tc a:hover .tc-pic { transform: scale(1.05); }
 .ap-item, .offer-grid li, .ql-row, .urg-card { transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease); }
 .ap-item:hover, .offer-grid li:hover, .ql-row:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(18, 38, 58, .10); }
 .gallery figure img, .loc-pic img { transition: transform .9s var(--ease); }
