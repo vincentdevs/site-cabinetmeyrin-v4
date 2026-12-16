@@ -2565,3 +2565,116 @@ html body .menu .has-sub .sub-btn:not(#_)::after { left: 50% !important; top: 50
   html body .ph-wall .ph-art picture:not(#_) { top: 0 !important; bottom: 0 !important; height: auto !important; min-height: var(--H); }
   html body .ph-wall .ph-edge:not(#_) { top: 0; height: auto; }
 }
+
+/* ==================================================================== first visit, five steps (client, 2026-12-16)
+   Five numbers, a few words each: the process reads in ten seconds and looks light. */
+html body .visite .visite-txt ol.flow:not(#_) { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; counter-reset: none; }
+html body .visite .visite-txt ol.flow > li:not(#_) { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; position: relative; }
+.flow-n { grid-row: 1 / span 2; display: grid; place-items: center; width: 56px; aspect-ratio: 1 / 1; border-radius: 50%; background: #FFFFFF; color: var(--indigo); font-family: var(--disp); font-weight: 700; font-size: 24px; line-height: 1; box-shadow: 0 0 0 1px var(--sky-line); position: relative; z-index: 1; }
+.flow-t { display: block; font-family: var(--disp); font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--indigo); padding-top: 4px; }
+.flow-d { display: block; margin-top: 6px; font-size: var(--t-b); line-height: 1.5; color: var(--ink); max-width: 30ch; }
+/* phone: one thread joins the numbers */
+@media (max-width: 999px) {
+  html body .visite .visite-txt ol.flow > li:not(:last-child):not(#_)::after { content: ""; position: absolute; left: 27px; top: 56px; bottom: -28px; width: 2px; background: var(--sky-line); }
+}
+/* wide: the five steps run in a row under the photo and the title, a thin line through the numbers */
+@media (min-width: 1000px) {
+  html body .visite .visite-txt ol.flow:not(#_) { grid-column: 1 / -1; grid-row: 3; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; margin-top: 56px; position: relative; }
+  html body .visite .visite-txt ol.flow:not(#_)::before { content: ""; position: absolute; left: 28px; right: calc((100% - 4 * 24px) / 5 - 28px); top: 27px; height: 2px; background: var(--sky-line); }
+  html body .visite .visite-txt ol.flow > li:not(#_) { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .flow-n { grid-row: auto; margin-bottom: 20px; }
+  .flow-t { padding-top: 0; }
+}
+html body .visite .visite-txt ol.flow > li:not(#_) { align-content: start; }
+/* Steps on one shared grid: every number, every title and every text starts on the same line,
+   whatever the length of its neighbours (client, 2026-12-16). Titles 26px over 17px text. */
+.flow-t { font-size: var(--t-h3); line-height: 1.2; }
+.flow-lead { margin: 0; font-size: var(--t-l); line-height: 1.6; color: var(--ink); max-width: 30em; }
+@media (min-width: 1000px) {
+  html body .visite .visite-in:not(#_) { grid-template-rows: auto auto auto auto !important; }
+  html body .visite .visite-pic:not(#_) { grid-row: 1 / span 3 !important; }
+  html body .visite .visite-txt h2:not(#_) { grid-row: 1 !important; align-self: end !important; margin: 0 0 18px !important; }
+  html body .visite .visite-txt .flow-lead:not(#_) { grid-column: 2; grid-row: 2; }
+  html body .visite .visite-txt .link:not(#_) { grid-row: 3 !important; margin-top: 24px !important; align-self: start !important; }
+  html body .visite .visite-txt ol.flow:not(#_) { grid-row: 4; grid-template-rows: auto auto auto; row-gap: 0; }
+  html body .visite .visite-txt ol.flow > li:not(#_) { grid-row: span 3; display: grid; grid-template-rows: subgrid; }
+  html body .visite .visite-txt ol.flow > li > .flow-t:not(#_) { align-self: start; }
+}
+@media (max-width: 999px) {
+  html body .visite .visite-txt:not(#_) { display: flex; flex-direction: column; }
+  html body .visite .visite-txt h2:not(#_) { margin-bottom: 14px; }
+  html body .visite .visite-txt .flow-lead:not(#_) { margin-bottom: 32px; }
+  html body .visite .visite-txt ol.flow:not(#_) { order: 1; }
+  html body .visite .visite-txt .link:not(#_) { order: 2; margin-top: 32px; align-self: flex-start; }
+}
+/* 1000-1099px: five columns are too narrow to keep every text on the same number of lines,
+   so the steps stay one per line, as on a phone */
+@media (min-width: 1000px) and (max-width: 1099px) {
+  html body .visite .visite-txt ol.flow:not(#_):not(#__) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 28px; }
+  html body .visite .visite-txt ol.flow:not(#_):not(#__)::before { content: none; }
+  html body .visite .visite-txt ol.flow > li:not(#_):not(#__) { grid-row: auto; grid-template-rows: none; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; }
+  html body .visite .visite-txt ol.flow > li > .flow-n:not(#_) { grid-row: 1 / span 2; margin-bottom: 0; }
+  html body .visite .visite-txt ol.flow > li > .flow-t:not(#_) { padding-top: 12px; }
+  html body .visite .visite-txt ol.flow > li:not(:last-child):not(#_)::after { content: ""; position: absolute; left: 27px; top: 56px; bottom: -28px; width: 2px; background: var(--sky-line); }
+}
+@media (max-width: 999px) { html body .visite .visite-txt ol.flow > li > .flow-t:not(#_) { padding-top: 12px; } }
+/* The section pictures keep their 3:2 frame before the image arrives, so a lazy image never collapses to nothing */
+html body main :is(.local-pic, .visite-pic) :is(picture, img):not(#_):not(#__) { aspect-ratio: 3 / 2 !important; height: auto !important; width: 100% !important; object-fit: cover !important; }
+@media (max-width: 999px) {
+  html body .visite .visite-txt .link:not(#_):not(#__) { order: 0; margin: 0 0 32px; }
+  html body .visite .visite-txt .flow-lead:not(#_):not(#__) { margin-bottom: 16px; }
+}
+/* headings fade in without moving, so they never drift away from their text */
+.rv.rv-fade { transform: none; }
+/* wide: title, sentence and link sit together, centred beside the photo */
+@media (min-width: 1000px) {
+  html body .visite .visite-in:not(#_):not(#__) { grid-template-rows: 1fr auto auto auto 1fr auto !important; }
+  html body .visite .visite-pic:not(#_):not(#__) { grid-row: 1 / span 5 !important; }
+  html body .visite .visite-txt h2:not(#_):not(#__) { grid-row: 2 !important; }
+  html body .visite .visite-txt .flow-lead:not(#_):not(#__) { grid-row: 3; }
+  html body .visite .visite-txt .link:not(#_):not(#__) { grid-row: 4 !important; }
+  html body .visite .visite-txt ol.flow:not(#_):not(#__) { grid-row: 6; }
+}
+
+/* Heading font (client, 2026-12-16): Plus Jakarta Sans replaces Bricolage Grotesque, whose f and s
+   read too quirky. Same modern feel, steadier letters. Body text stays DM Sans. */
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("/site-cabinetmeyrin-v4/assets/fonts/PlusJakartaSans-normal-500-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("/site-cabinetmeyrin-v4/assets/fonts/PlusJakartaSans-normal-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("/site-cabinetmeyrin-v4/assets/fonts/PlusJakartaSans-normal-700-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("/site-cabinetmeyrin-v4/assets/fonts/PlusJakartaSans-normal-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("/site-cabinetmeyrin-v4/assets/fonts/PlusJakartaSans-normal-800-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("/site-cabinetmeyrin-v4/assets/fonts/PlusJakartaSans-normal-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --disp: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif; }
+/* step numbers centred by the digit, not by the line box */
+.flow-n { text-box: trim-both cap alphabetic; line-height: 1; padding-bottom: 2px; }
+/* Bolder headings (client, 2026-12-16): Plus Jakarta Sans at 800 instead of 700 */
+html body :is(h1, h2, h3):not(#_):not(#__), html body :is(.flow-t, .sc-name, .tc-name, .ap-item dt, .side-h, .menu nav a):not(#_) { font-weight: 800 !important; }
+/* Proportion rule: a title already twice the size of its text keeps 700, since the size carries the contrast */
+html body :is(.hero h1, .ph h1, .pf h1, .close h2, .urgband h2):not(#_):not(#__):not(#___) { font-weight: 700 !important; }
+
+/* ==================================================================== icons and numbered lists (client, 2026-12-16)
+   No coloured bar down the side of a list: each item gets a brand line icon or a number in the
+   same white disc ringed in light blue as the five steps of the first visit. */
+.ico { display: grid; place-items: center; width: 52px; aspect-ratio: 1 / 1; border-radius: 50%; background: #FFFFFF; color: var(--indigo); box-shadow: 0 0 0 1px var(--sky-line); flex: none; }
+.ico svg { display: block; width: 26px; height: 26px; }
+html body .local-list > li:not(#_) { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 0 !important; border: 0 !important; }
+html body .local-list > li > .ico:not(#_) { margin-top: -8px; }
+html body .local-list:not(#_) { gap: 28px; }
+/* first visit page: one numbered step per row, a thin thread between the numbers */
+.vflow { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
+.vflow > li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; align-items: start; position: relative; }
+.vflow > li:not(:last-child)::after { content: ""; position: absolute; left: 27px; top: 56px; bottom: -36px; width: 2px; background: var(--sky-line); }
+.vflow .flow-n { grid-row: auto; margin: 0; }
+html body main .vflow h2:not(#_):not(#__) { font-size: var(--t-h3) !important; line-height: 1.28 !important; margin: 10px 0 8px !important; }
+.vflow p { margin: 0; max-width: 40em; }
+/* sport page: what to do after a knock, numbered the same way */
+html body .side-steps:not(#_) { list-style: none; counter-reset: st; padding: 0; gap: 14px; }
+html body .side-steps > li:not(#_) { counter-increment: st; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 0; }
+html body .side-steps > li:not(#_)::before { content: counter(st); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; color: var(--indigo); box-shadow: 0 0 0 1px var(--sky-line); font-family: var(--disp); font-weight: 800; font-size: 15px; line-height: 1; margin-top: -4px; }
+html body :is(.philo-h, #why-h):not(#_):not(#__):not(#___) { font-weight: 700 !important; }
+/* One rule for heading weight: titles at the band size and above (34px and more, at least twice the
+   text under them) stay at 700 because the size carries the contrast; every smaller title is 800. */
+html body main :is(h1, h2):not(.side-h):not(#_):not(#__):not(#___), html body .hero h1:not(#_):not(#__):not(#___) { font-weight: 700 !important; }
+html body main :is(.vflow h2, .care-row h2):not(#_):not(#__):not(#___):not(#____) { font-weight: 800 !important; }
+/* Portraits and photo discs carry no ring of any kind (client, 2026-12-16, repeated) */
+html body :is(.disc, .tc-pic, .fam-dot, .pf-pic .disc, .portraits .disc):not(#_):not(#__):not(#___) { box-shadow: none !important; outline: 0 !important; border: 0 !important; }

@@ -421,7 +421,7 @@
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var run = function () {
-    var groups = ['.sc-grid > li', '.tc-grid > li', '.ap-grid > .ap-item', '.posts > li', '.local-list > li', '.visite .steps > li',
+    var groups = ['.sc-grid > li', '.tc-grid > li', '.ap-grid > .ap-item', '.posts > li', '.visite .steps > li',
       '.offer-grid > li', '.ql-rows > .ql-row', '.faq-list > details', '.urg-acts-in > *', '.gallery > figure', '.loc-grid > .loc'];
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
@@ -438,7 +438,7 @@
         var n = byParent.get(el.parentNode) || 0; byParent.set(el.parentNode, n + 1); add(el, 'rv', Math.min(n, 5));
       });
     });
-    document.querySelectorAll('main .sec-head, main .local-txt > h2, main .visite-txt > h2, .close-in, .urgband-in, .tarif-note-in').forEach(function (el) { add(el, 'rv', 0); });
+    document.querySelectorAll('main .sec-head, main .local-txt > h2, main .visite-txt > h2, .close-in, .urgband-in, .tarif-note-in').forEach(function (el) { add(el, 'rv', 0); el.classList.add('rv-fade'); });
     document.querySelectorAll('.local-pic, .visite-pic').forEach(function (el) { add(el, 'rv-pic', 0); el.setAttribute('data-drift', ''); });
 
     var bar = document.createElement('div'); bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
