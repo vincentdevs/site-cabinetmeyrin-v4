@@ -2678,3 +2678,13 @@ html body main :is(h1, h2):not(.side-h):not(#_):not(#__):not(#___), html body .h
 html body main :is(.vflow h2, .care-row h2):not(#_):not(#__):not(#___):not(#____) { font-weight: 800 !important; }
 /* Portraits and photo discs carry no ring of any kind (client, 2026-12-16, repeated) */
 html body :is(.disc, .tc-pic, .fam-dot, .pf-pic .disc, .portraits .disc):not(#_):not(#__):not(#___) { box-shadow: none !important; outline: 0 !important; border: 0 !important; }
+/* Qualifications: the round portrait above the name and role, diplomas on the right (client, 2026-12-16) */
+.ql-row { align-items: start; }
+.ql-pic { display: block; width: 120px; margin-bottom: 18px; }
+html body .ql-pic .disc:not(#_), html body .ql-pic .disc-ini:not(#_) { width: 120px; }
+html body .ql-pic .disc-ini text:not(#_) { font-size: 34px; }
+.ql-pic { aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--sky-soft); transition: transform var(--t) var(--ease); }
+.ql-pic picture, .ql-pic img { display: block; width: 100%; height: 100%; }
+html body .ql-pic img:not(#_) { object-fit: cover; object-position: 50% 12%; border-radius: 0 !important; }
+.ql-row:hover .ql-pic { transform: scale(1.05); }
+html body .ql-row:hover:not(#_) { transform: none; }
