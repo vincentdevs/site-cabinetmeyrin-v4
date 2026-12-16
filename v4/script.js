@@ -478,25 +478,64 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
-/* One-line names in portrait rows: if a name is wider than its column, every name in that row
-   steps down together (never below 15px), so the row keeps one size and one line per name. */
+/* Names in portrait rows (client, 2026-12-16): every name sits on one line, and when one is too
+   long for its column the whole row steps down together, never below 16px. If the row still does
+   not fit at 16px, every name in it switches to two lines, first name on top and family name below.
+   The check reruns when the web font arrives (a narrower fallback font made it pass too early),
+   on load and whenever a row changes width. */
 (function () {
   var rows = [].slice.call(document.querySelectorAll('.portraits, .tc-grid'));
   if (!rows.length) return;
-  var fit = function () {
-    rows.forEach(function (row) {
-      var names = [].slice.call(row.querySelectorAll('.person-name, .tc-name'));
-      if (!names.length) return;
-      names.forEach(function (n) { n.style.removeProperty('font-size'); });
-      var size = parseFloat(getComputedStyle(names[0]).fontSize);
-      var over = function () { return names.some(function (n) { return n.scrollWidth > n.parentNode.clientWidth + 0.5; }); };
-      while (over() && size > 15) {
-        size -= 0.5;
-        names.forEach(function (n) { n.style.setProperty('font-size', size + 'px', 'important'); });
-      }
+  var textW = function (n) { var r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().width; };
+  var boxW = function (n) { var li = n.closest('li') || n.parentNode; return li.getBoundingClientRect().width; };
+  var fitRow = function (row) {
+    var names = [].slice.call(row.querySelectorAll('.person-name, .tc-name'));
+    if (!names.length) return;
+    names.forEach(function (n) {
+      if (n.dataset.full) n.textContent = n.dataset.full;
+      n.style.removeProperty('font-size');
     });
+    row.classList.remove('names-two');
+    row.classList.add('names-one');
+    var over = function () { return names.some(function (n) { return textW(n) > boxW(n) + 0.5; }); };
+    var size = parseFloat(getComputedStyle(names[0]).fontSize);
+    while (over() && size > 16) {
+      size -= 0.5;
+      names.forEach(function (n) { n.style.setProperty('font-size', size + 'px', 'important'); });
+    }
+    if (!over()) return;
+    // two lines: first word, then the rest of the name
+    names.forEach(function (n) {
+      n.style.removeProperty('font-size');
+      var full = n.dataset.full || n.textContent.trim();
+      n.dataset.full = full;
+      var i = full.indexOf(' ');
+      if (i > 0) { n.textContent = full.slice(0, i); n.appendChild(document.createElement('br')); n.appendChild(document.createTextNode(full.slice(i + 1))); }
+    });
+    row.classList.remove('names-one');
+    row.classList.add('names-two');
+    size = parseFloat(getComputedStyle(names[0]).fontSize);
+    var lineOver = function () { return names.some(function (n) { return n.scrollWidth > boxW(n) + 0.5 || textW(n) > boxW(n) + 0.5; }); };
+    while (lineOver() && size > 15) {
+      size -= 0.5;
+      names.forEach(function (n) { n.style.setProperty('font-size', size + 'px', 'important'); });
+    }
   };
+  var fit = function () { rows.forEach(fitRow); };
   fit();
-  if (document.fonts) document.fonts.ready.then(fit);
-  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
+  if (document.fonts) {
+    document.fonts.ready.then(fit);
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
+  }
+  window.addEventListener('load', fit);
+  if ('ResizeObserver' in window) {
+    var last = new WeakMap(), t;
+    var ro = new ResizeObserver(function (es) {
+      var changed = es.some(function (e) { var w = Math.round(e.contentRect.width); if (last.get(e.target) === w) return false; last.set(e.target, w); return true; });
+      if (changed) { clearTimeout(t); t = setTimeout(fit, 60); }
+    });
+    rows.forEach(function (r) { ro.observe(r); });
+  } else {
+    var t2; window.addEventListener('resize', function () { clearTimeout(t2); t2 = setTimeout(fit, 120); });
+  }
 })();
