@@ -392,6 +392,9 @@
     document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main dt, main dd, main a, main span, main summary, footer a, footer p, footer li').forEach(function (el) {
       if (!el.firstChild || ![].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })) return;
       if (el.closest('.hero, .phero, .hero-bg, .fam-pic, .hfam-visual, .loc-tile-pic, .loc-pic, .blog-lead-pic')) return;
+      // buttons carry their own colour pair; Safari reports a button's background mid-transition at load,
+      // which made this pass paint dark text on dark buttons (client, 2026-12-16)
+      if (el.closest('.btn, .dock, .menu')) return;
       var a = el, bg = null;
       while (a && a !== document.documentElement) {
         var cs = getComputedStyle(a);
