@@ -21,6 +21,10 @@
       document.body.classList.toggle('menu-open', open);
     };
     burger.addEventListener('click', function () { toggle(burger.getAttribute('aria-expanded') !== 'true'); });
+    // a menu left open never locks the page: it closes when the window grows past the phone layout
+    // and when one of its links is followed
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1100 && !menu.hidden) toggle(false); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) toggle(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggle(false); burger.focus(); } });
   }
 
@@ -420,6 +424,8 @@
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // phones and narrow windows get the page as it is: nothing hidden waiting for a scroll position
+  if (window.innerWidth < 1100) return;
   var run = function () {
     var groups = ['.sc-grid > li', '.tc-grid > li', '.ap-grid > .ap-item', '.posts > li', '.visite .steps > li',
       '.offer-grid > li', '.ql-rows > .ql-row', '.faq-list > details', '.urg-acts-in > *', '.gallery > figure', '.loc-grid > .loc'];
@@ -439,7 +445,7 @@
       });
     });
     document.querySelectorAll('main .sec-head, main .local-txt > h2, main .visite-txt > h2, .close-in, .urgband-in, .tarif-note-in').forEach(function (el) { add(el, 'rv', 0); el.classList.add('rv-fade'); });
-    document.querySelectorAll('.local-pic, .visite-pic').forEach(function (el) { add(el, 'rv-pic', 0); el.setAttribute('data-drift', ''); });
+    document.querySelectorAll('.local-pic, .visite-pic').forEach(function (el) { add(el, 'rv-pic', 0); });
 
     var bar = document.createElement('div'); bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
     var drifts = [].slice.call(document.querySelectorAll('[data-drift]')), tick = false;

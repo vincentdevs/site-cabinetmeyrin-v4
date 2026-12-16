@@ -2726,3 +2726,24 @@ html body .offer-pic img:not(#_) { display: block; width: 100%; height: 100%; ob
 }
 html body .offer-split .offer-main h2:not(#_) { margin: 0 0 28px; }
 .offer-split { align-items: stretch; }
+
+/* ==================================================================== phones and narrow windows (client, 2026-12-16)
+   1. The inherited scroll-position animations (version 3) are switched off everywhere: with the
+      version 4 reveals on top of them, content could sit invisible while the page scrolled.
+   2. Version 4 reveals only run from 1100px (script), and a revealed element is never hidden
+      below that width even if the script ran before a resize.
+   3. Interior header photos stay a sensible size on a phone: 3:2, at most 56% of the screen height,
+      cropped on the wall side so the person is kept. */
+html body main *, html body main *::before, html body main *::after { animation-timeline: auto !important; }
+@supports (animation-timeline: view()) { html body main :is(.blog-lead-pic, .visite-pic, .fam-pic, .gallery figure, .loc, .trust-item, .team-row, .post, .loc-pic img, .gallery img, .fam-pic img, .visite-pic img, .care-list > li, h2, .sec-head > h2, .sec-head-split h2, .visite-txt > h2, .faq-in > h2), html body main h2::after { animation: none !important; } }
+[data-drift] img { transform: none !important; }
+@media (max-width: 1099px) {
+  .rv, .rv-pic { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  html body .ph-wall .ph-art:not(#_):not(#__) { aspect-ratio: 3 / 2 !important; max-height: 56svh; width: auto; }
+  html body .ph-wall .ph-art img:not(#_):not(#__) { object-fit: cover !important; object-position: right center !important; height: 100% !important; width: 100% !important; }
+  html body .ph-wall .ph-in:not(#_) { padding-top: 24px; padding-bottom: 28px; }
+  .offer-pic { aspect-ratio: 3 / 2; }
+  html body .offer-pic img:not(#_) { object-position: 30% 30%; }
+}
+/* the cyclist only takes a fixed 3:2 frame once the offer stacks (1000px and below); beside the cards she fills their height */
+@media (min-width: 1001px) { html body .offer-pic:not(#_) { aspect-ratio: auto !important; } }
