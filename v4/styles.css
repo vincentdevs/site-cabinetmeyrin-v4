@@ -2688,3 +2688,41 @@ html body .ql-pic .disc-ini text:not(#_) { font-size: 34px; }
 html body .ql-pic img:not(#_) { object-fit: cover; object-position: 50% 12%; border-radius: 0 !important; }
 .ql-row:hover .ql-pic { transform: scale(1.05); }
 html body .ql-row:hover:not(#_) { transform: none; }
+
+/* Professional ethics, above the team's qualifications (client, 2026-12-16): brand line drawings in the same white disc as the other lists */
+.ethics { padding-block: var(--band); }
+.ethics-head { max-width: 46em; margin-bottom: 48px; }
+.ethics-head h2 { color: var(--indigo); margin-bottom: 16px; }
+.ethics-head .lead { margin: 0; color: var(--ink); }
+.ethics-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; }
+.ethics-grid > li { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+.ethics-grid > li > .ico { margin-top: -8px; }
+.ethics-grid h3 { color: var(--indigo); margin: 0 0 8px; }
+.ethics-grid p { margin: 0; color: var(--ink); max-width: 36em; }
+.ico-ill .ill { width: 30px !important; max-width: 30px !important; margin: 0; --ill-ink: var(--indigo); }
+.ethics { background: #FFFFFF; }
+@media (max-width: 800px) { .ethics-grid { grid-template-columns: 1fr; } }
+#eth-h { scroll-margin-top: 140px; }
+/* With Blog in the menu, the header needs about 120px more below 1440px. There the "Urgence dentaire"
+   button gives way: the emergency number stays in the bar at the very top of every page. */
+@media (min-width: 1100px) { html body header.top .top-cta .btn-urg:not(#_) { display: none !important; } }
+
+/* Sport page pictures (client, 2026-12-16): the skier inside the explanation, the cyclist beside the offer */
+.sport-fig { margin: 32px 0 8px; border-radius: var(--r-img); overflow: hidden; }
+.sport-fig picture, .sport-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.offer-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: stretch; }
+.offer-pic { margin: 0; border-radius: var(--r-card); overflow: hidden; min-height: 100%; }
+.offer-pic picture { display: block; height: 100%; }
+html body .offer-pic img:not(#_) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 35%; border-radius: 0 !important; }
+.offer-split .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .offer-split { grid-template-columns: 1fr; } .offer-pic { aspect-ratio: 4 / 3; } }
+@media (max-width: 760px) { .offer-split .offer-grid { grid-template-columns: 1fr; } }
+/* Offer cards on one shared grid: titles, texts and links start on the same lines in each row */
+@media (min-width: 761px) {
+  html body .offer-split .offer-grid:not(#_) { grid-auto-rows: auto; grid-template-rows: auto auto auto auto auto auto; row-gap: 0; column-gap: 24px; }
+  html body .offer-split .offer-grid > li:not(#_) { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
+  html body .offer-split .offer-grid > li:nth-child(n+3):not(#_) { margin-top: 24px; }
+  html body .offer-split .offer-grid > li > .link:not(#_) { align-self: end; }
+}
+html body .offer-split .offer-main h2:not(#_) { margin: 0 0 28px; }
+.offer-split { align-items: stretch; }
