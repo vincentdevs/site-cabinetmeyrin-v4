@@ -2747,3 +2747,11 @@ html body main *, html body main *::before, html body main *::after { animation-
 }
 /* the cyclist only takes a fixed 3:2 frame once the offer stacks (1000px and below); beside the cards she fills their height */
 @media (min-width: 1001px) { html body .offer-pic:not(#_) { aspect-ratio: auto !important; } }
+
+/* Names in a row of portraits always sit on one line (client, 2026-12-16): a name never wraps
+   while its neighbours do. The script below lowers the whole row together when one name is too
+   long for its column, so siblings keep one size. */
+html body :is(.person-name, .tc-name):not(#_) { white-space: nowrap; }
+/* a section title placed straight above a row of portraits belongs to that row: same gap as a title above its text */
+html body .sec-head:has(+ .portraits):not(#_) { margin-bottom: 32px !important; }
+html body .sec-head:has(+ .portraits) > h2:last-child:not(#_) { margin-bottom: 0 !important; }

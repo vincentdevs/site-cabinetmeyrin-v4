@@ -474,3 +474,26 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* One-line names in portrait rows: if a name is wider than its column, every name in that row
+   steps down together (never below 15px), so the row keeps one size and one line per name. */
+(function () {
+  var rows = [].slice.call(document.querySelectorAll('.portraits, .tc-grid'));
+  if (!rows.length) return;
+  var fit = function () {
+    rows.forEach(function (row) {
+      var names = [].slice.call(row.querySelectorAll('.person-name, .tc-name'));
+      if (!names.length) return;
+      names.forEach(function (n) { n.style.removeProperty('font-size'); });
+      var size = parseFloat(getComputedStyle(names[0]).fontSize);
+      var over = function () { return names.some(function (n) { return n.scrollWidth > n.parentNode.clientWidth + 0.5; }); };
+      while (over() && size > 15) {
+        size -= 0.5;
+        names.forEach(function (n) { n.style.setProperty('font-size', size + 'px', 'important'); });
+      }
+    });
+  };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
+})();
