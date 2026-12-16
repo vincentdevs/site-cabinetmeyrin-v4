@@ -2778,7 +2778,6 @@ html body main :is(.sc, .sc a, .sc-body, .sc-pic, picture) { min-width: 0; }
   html body .team-home .sec-head-split h2:not(#_), html body .team-home .sec-head-split p:not(#_) { margin-inline: auto; }
   html body .team-home .sec-head-split .btn:not(#_) { margin-inline: auto; }
 }
-
 /* Wide headers whose people sit in the far right corner of a very wide photo (client, 2026-12-16:
    the man in the waiting room looked small and pushed against the edge). The photo is enlarged
    from its right edge, so the person comes in from the edge and appears larger. Nothing more is cut
