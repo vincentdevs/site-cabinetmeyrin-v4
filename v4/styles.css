@@ -2778,3 +2778,16 @@ html body main :is(.sc, .sc a, .sc-body, .sc-pic, picture) { min-width: 0; }
   html body .team-home .sec-head-split h2:not(#_), html body .team-home .sec-head-split p:not(#_) { margin-inline: auto; }
   html body .team-home .sec-head-split .btn:not(#_) { margin-inline: auto; }
 }
+
+/* Wide headers whose people sit in the far right corner of a very wide photo (client, 2026-12-16:
+   the man in the waiting room looked small and pushed against the edge). The photo is enlarged
+   from its right edge, so the person comes in from the edge and appears larger. Nothing more is cut
+   on the right; the extra crop falls on the wall, the top and the bottom (--zoom-y sets where).
+   The prolonged wall is stretched the same way so the floor line stays continuous, and the text
+   column leaves room for the larger scene. Only headers with the .ph-zoom class change. */
+@media (min-width: 1100px) {
+  .ph-wall.ph-zoom { --zoom: 1.25; --zoom-y: 50%; }
+  html body .ph-wall.ph-zoom .ph-art picture:not(#_) { transform: scale(var(--zoom)); transform-origin: 100% var(--zoom-y); }
+  html body .ph-wall.ph-zoom .ph-edge:not(#_) { background-size: 100% calc(100% * var(--zoom)); background-position: 0 var(--zoom-y); }
+  .ph-wall.ph-zoom .ph-txt { width: min(600px, calc(100vw - var(--H) * var(--scene) * var(--zoom) - var(--padL) - 48px)); }
+}
