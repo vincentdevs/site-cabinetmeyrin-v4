@@ -235,23 +235,136 @@ section { padding: var(--band) 0; }
 section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wrap > h2, .cab-soins h2, .practice-facts h2 { margin-bottom: 40px; }
 
 /* ---------------------------------------------------------------- openings */
-/* Home and team: text left, the team photo in a card on the right at its own 2.5:1 crop
-   limit (the group runs from 40% of the photo to its right edge, so the card is never
-   narrower than 3:2 and nobody is cut). The home adds three tiles from the page's own
-   content: opening hours, emergency number, online booking. */
-.hero5 { padding: 20px 0; }
-.hero5-in { max-width: none; padding-inline: 20px; }
-.hero5-main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; align-items: center; }
-.hero5-txt { padding: 28px 0 28px clamp(8px, 2.4vw, 40px); }
-.hero5 h1 { font-size: clamp(36px, 3.55vw, 60px); line-height: 1.04; }
-.hero5 .lead { margin-top: 22px; }
-.hero5 .acts { margin-top: 32px; }
-.hero5-pic { border-radius: calc(var(--r-xl) - 12px); overflow: hidden; aspect-ratio: 3 / 2; background: var(--ice); }
-.hero5-pic picture, .hero5-pic img { width: 100%; height: 100%; }
-.hero5-pic img { object-fit: cover; object-position: 100% 50%; }
-.hero5-team .hero5-pic { aspect-ratio: 3 / 2; }
-.hero5-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin-top: 20px; }
-.tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 172px; padding: 26px 28px; border-radius: calc(var(--r-xl) - 12px); background: var(--ice); color: var(--indigo); text-decoration: none; }
+/* Photo headers (home, team and interior pages; client, 2026-12-20): the photo fills
+   the rounded header panel, the text sits on its open wall. The photo keeps its right
+   edge and its full height H, so the people (the right --scene x H of it) are never cut;
+   --z zooms it from the right edge and --zy is the height that stays put, so small, far
+   people come in and grow without losing their heads. Left of the photo the wall goes on
+   (the photo's own edge column, --edge) and above it the panel takes the photo's top
+   colour (--top), with a soft fade so no line shows. The text column takes the width the
+   people leave free. On phones the photo comes first, in a card framed on the people. */
+.ph { padding: 20px 0; }
+.ph-in { max-width: none; padding-inline: 20px; }
+.ph-txt { padding: 36px 0 36px clamp(8px, 2.4vw, 40px); }
+.ph h1 { font-size: clamp(34px, 3.6vw, 58px); }
+.ph .lead { margin-top: 20px; }
+.ph-art { position: relative; overflow: hidden; }
+.ph-art picture, .ph-art img { display: block; width: 100%; height: 100%; }
+.ph-art img { object-fit: cover; object-position: 100% 50%; }
+.ph-edge { display: none; }
+.ph-full { padding: 12px 0 0; }
+.ph-full .ph-art { margin: 0 12px; aspect-ratio: var(--ar-t, 2.4); border-radius: calc(var(--r-xl) - 12px); }
+.ph-full .ph-txt { padding: 32px clamp(12px, 3vw, 40px) 36px; }
+.ph-dark { background: var(--top); }
+/* The text sits beside the people only once the screen leaves them at least 400px tall:
+   f1 to f4 are the people's width in header heights (set by tools/build_v5.py).
+   Below that width the header is stacked: the photo card first, then the text. */
+@media (min-width: 1000px) {
+  .ph-full.f1 {
+    --tl: max(calc(var(--gut) + 48px), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
+    --H: min(clamp(480px, 36vw, 640px), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z))));
+    --W: calc(var(--H) * var(--z) * var(--ratio));
+    --P: calc(var(--H) * var(--z) * var(--scene));
+    display: flex; align-items: center; min-height: var(--H); padding: 0; overflow: hidden; isolation: isolate; background: var(--top, #FFFFFF);
+  }
+  .ph-full.f1 .ph-art { position: absolute; z-index: -2; left: 0; right: 0; margin: 0; aspect-ratio: auto; border-radius: 0; height: calc(var(--H) * var(--z)); bottom: calc((1 - var(--z)) * var(--H) * (1 - var(--zy)));
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 64px); mask: linear-gradient(to bottom, transparent 0, #000 64px); }
+  .ph-full.f1 .ph-art picture { position: absolute; right: 0; top: 0; width: var(--W); height: 100%; }
+  .ph-full.f1 .ph-edge { display: block; position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--W) - 2px); background: var(--edge) 0 0 / 100% 100% no-repeat; }
+  .ph-full.f1::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--top) 72%, transparent) 0, color-mix(in srgb, var(--top) 55%, transparent) calc(100% - var(--P) - 160px), transparent calc(100% - var(--P) - 24px)); }
+  .ph-full.f1 .ph-in { width: 100%; padding: 48px 0 48px calc(var(--tl) - var(--gut)); }
+  .ph-full.f1 .ph-txt { width: min(620px, calc(100% - var(--P) - 56px)); padding: 0; }
+  .ph-full.f1 .crumbs a { background: color-mix(in srgb, #FFFFFF 78%, transparent); }
+  .ph-pano.f1 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); }
+  .ph-pano.f1::before { background: linear-gradient(90deg, color-mix(in srgb, var(--top) 88%, transparent) 0, color-mix(in srgb, var(--top) 78%, transparent) calc(100% - var(--P) - 120px), transparent calc(100% - var(--P) + 8px)); }
+  .ph-pano.f1 h1 { font-size: clamp(34px, 3vw, 52px); }
+  .ph-pano.f1 .lead { font-size: 18px; }
+  .ph-dark.f1 { background: var(--top); }
+}
+@media (min-width: 1120px) {
+  .ph-full.f2 {
+    --tl: max(calc(var(--gut) + 48px), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
+    --H: min(clamp(480px, 36vw, 640px), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z))));
+    --W: calc(var(--H) * var(--z) * var(--ratio));
+    --P: calc(var(--H) * var(--z) * var(--scene));
+    display: flex; align-items: center; min-height: var(--H); padding: 0; overflow: hidden; isolation: isolate; background: var(--top, #FFFFFF);
+  }
+  .ph-full.f2 .ph-art { position: absolute; z-index: -2; left: 0; right: 0; margin: 0; aspect-ratio: auto; border-radius: 0; height: calc(var(--H) * var(--z)); bottom: calc((1 - var(--z)) * var(--H) * (1 - var(--zy)));
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 64px); mask: linear-gradient(to bottom, transparent 0, #000 64px); }
+  .ph-full.f2 .ph-art picture { position: absolute; right: 0; top: 0; width: var(--W); height: 100%; }
+  .ph-full.f2 .ph-edge { display: block; position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--W) - 2px); background: var(--edge) 0 0 / 100% 100% no-repeat; }
+  .ph-full.f2::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--top) 72%, transparent) 0, color-mix(in srgb, var(--top) 55%, transparent) calc(100% - var(--P) - 160px), transparent calc(100% - var(--P) - 24px)); }
+  .ph-full.f2 .ph-in { width: 100%; padding: 48px 0 48px calc(var(--tl) - var(--gut)); }
+  .ph-full.f2 .ph-txt { width: min(620px, calc(100% - var(--P) - 56px)); padding: 0; }
+  .ph-full.f2 .crumbs a { background: color-mix(in srgb, #FFFFFF 78%, transparent); }
+  .ph-pano.f2 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); }
+  .ph-pano.f2::before { background: linear-gradient(90deg, color-mix(in srgb, var(--top) 88%, transparent) 0, color-mix(in srgb, var(--top) 78%, transparent) calc(100% - var(--P) - 120px), transparent calc(100% - var(--P) + 8px)); }
+  .ph-pano.f2 h1 { font-size: clamp(34px, 3vw, 52px); }
+  .ph-pano.f2 .lead { font-size: 18px; }
+  .ph-dark.f2 { background: var(--top); }
+}
+@media (min-width: 1240px) {
+  .ph-full.f3 {
+    --tl: max(calc(var(--gut) + 48px), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
+    --H: min(clamp(480px, 36vw, 640px), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z))));
+    --W: calc(var(--H) * var(--z) * var(--ratio));
+    --P: calc(var(--H) * var(--z) * var(--scene));
+    display: flex; align-items: center; min-height: var(--H); padding: 0; overflow: hidden; isolation: isolate; background: var(--top, #FFFFFF);
+  }
+  .ph-full.f3 .ph-art { position: absolute; z-index: -2; left: 0; right: 0; margin: 0; aspect-ratio: auto; border-radius: 0; height: calc(var(--H) * var(--z)); bottom: calc((1 - var(--z)) * var(--H) * (1 - var(--zy)));
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 64px); mask: linear-gradient(to bottom, transparent 0, #000 64px); }
+  .ph-full.f3 .ph-art picture { position: absolute; right: 0; top: 0; width: var(--W); height: 100%; }
+  .ph-full.f3 .ph-edge { display: block; position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--W) - 2px); background: var(--edge) 0 0 / 100% 100% no-repeat; }
+  .ph-full.f3::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--top) 72%, transparent) 0, color-mix(in srgb, var(--top) 55%, transparent) calc(100% - var(--P) - 160px), transparent calc(100% - var(--P) - 24px)); }
+  .ph-full.f3 .ph-in { width: 100%; padding: 48px 0 48px calc(var(--tl) - var(--gut)); }
+  .ph-full.f3 .ph-txt { width: min(620px, calc(100% - var(--P) - 56px)); padding: 0; }
+  .ph-full.f3 .crumbs a { background: color-mix(in srgb, #FFFFFF 78%, transparent); }
+  .ph-pano.f3 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); }
+  .ph-pano.f3::before { background: linear-gradient(90deg, color-mix(in srgb, var(--top) 88%, transparent) 0, color-mix(in srgb, var(--top) 78%, transparent) calc(100% - var(--P) - 120px), transparent calc(100% - var(--P) + 8px)); }
+  .ph-pano.f3 h1 { font-size: clamp(34px, 3vw, 52px); }
+  .ph-pano.f3 .lead { font-size: 18px; }
+  .ph-dark.f3 { background: var(--top); }
+}
+@media (min-width: 1420px) {
+  .ph-full.f4 {
+    --tl: max(calc(var(--gut) + 48px), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
+    --H: min(clamp(480px, 36vw, 640px), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z))));
+    --W: calc(var(--H) * var(--z) * var(--ratio));
+    --P: calc(var(--H) * var(--z) * var(--scene));
+    display: flex; align-items: center; min-height: var(--H); padding: 0; overflow: hidden; isolation: isolate; background: var(--top, #FFFFFF);
+  }
+  .ph-full.f4 .ph-art { position: absolute; z-index: -2; left: 0; right: 0; margin: 0; aspect-ratio: auto; border-radius: 0; height: calc(var(--H) * var(--z)); bottom: calc((1 - var(--z)) * var(--H) * (1 - var(--zy)));
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 64px); mask: linear-gradient(to bottom, transparent 0, #000 64px); }
+  .ph-full.f4 .ph-art picture { position: absolute; right: 0; top: 0; width: var(--W); height: 100%; }
+  .ph-full.f4 .ph-edge { display: block; position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--W) - 2px); background: var(--edge) 0 0 / 100% 100% no-repeat; }
+  .ph-full.f4::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--top) 72%, transparent) 0, color-mix(in srgb, var(--top) 55%, transparent) calc(100% - var(--P) - 160px), transparent calc(100% - var(--P) - 24px)); }
+  .ph-full.f4 .ph-in { width: 100%; padding: 48px 0 48px calc(var(--tl) - var(--gut)); }
+  .ph-full.f4 .ph-txt { width: min(620px, calc(100% - var(--P) - 56px)); padding: 0; }
+  .ph-full.f4 .crumbs a { background: color-mix(in srgb, #FFFFFF 78%, transparent); }
+  .ph-pano.f4 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); }
+  .ph-pano.f4::before { background: linear-gradient(90deg, color-mix(in srgb, var(--top) 88%, transparent) 0, color-mix(in srgb, var(--top) 78%, transparent) calc(100% - var(--P) - 120px), transparent calc(100% - var(--P) + 8px)); }
+  .ph-pano.f4 h1 { font-size: clamp(34px, 3vw, 52px); }
+  .ph-pano.f4 .lead { font-size: 18px; }
+  .ph-dark.f4 { background: var(--top); }
+}
+/* a dark photo (the basketball net) carries white text */
+.ph-dark { --fg: #FFFFFF; --head: #FFFFFF; --link: #FFFFFF; --mute: rgba(255, 255, 255, .84);
+  --btn-bg: var(--neon); --btn-fg: var(--indigo); --btn-hover: #FFFFFF; --btn2-bg: rgba(255, 255, 255, .16); --btn2-fg: #FFFFFF; --btn2-hover: rgba(255, 255, 255, .28); color: var(--fg); }
+.ph-dark .crumbs li, .ph-dark .crumbs li[aria-current] { color: #FFFFFF; }
+.ph-dark .crumbs a { background: rgba(255, 255, 255, .16) !important; color: #FFFFFF; }
+.ph-dark .btn:hover { color: var(--indigo); }
+.ph-none { padding: 40px 0; background: var(--ice); }
+.ph-none .ph-txt { max-width: 900px; }
+
+/* home tiles under the opening, from content already on the page */
+.tiles-sec { padding: 0; background: transparent !important; }
+.tiles-sec .wrap { max-width: none; padding: 0; }
+.hero5-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--gut); }
+.tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 180px; padding: 28px 32px; border-radius: var(--r-xl); background: var(--paper); color: var(--indigo); text-decoration: none; }
 .tile-k { font-weight: 700; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; color: var(--mute); }
 .tile-v { font-family: var(--disp); font-weight: 700; font-size: clamp(20px, 1.75vw, 26px); line-height: 1.2; letter-spacing: -.02em; color: var(--head); }
 .tile-s { font-size: 15px; line-height: 1.45; color: var(--mute); }
@@ -265,27 +378,6 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
 .tile-book:hover .tile-ico { transform: rotate(45deg); }
 .tile-t { font-family: var(--disp); font-weight: 700; font-size: clamp(22px, 2vw, 30px); line-height: 1.15; letter-spacing: -.03em; color: var(--indigo); }
 
-/* Interior headers. ph-side: the photo card beside the text, near-square; ph-wide: the
-   text on top and the photo as a wide banner below, because its people need a wide frame.
-   The card ratio comes from the page (--ar), computed so the people stay whole. */
-.ph { padding: 20px 0; }
-.ph-in { max-width: none; padding-inline: 20px; }
-.ph-txt { padding: 36px 0 36px clamp(8px, 2.4vw, 40px); }
-.ph h1 { font-size: clamp(34px, 3.6vw, 58px); }
-.ph .lead { margin-top: 20px; }
-.ph-pic { border-radius: calc(var(--r-xl) - 12px); overflow: hidden; background: var(--ice); aspect-ratio: var(--ar, 1.2); }
-.ph-pic picture, .ph-pic img { width: 100%; height: 100%; }
-.ph-pic img { object-fit: cover; object-position: 100% 50%; }
-.ph-side .ph-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 48px; align-items: center; }
-.ph-wide .ph-in { display: grid; grid-template-columns: minmax(0, 1fr); }
-.ph-wide .ph-txt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 64px; align-items: end; padding-top: 40px; padding-bottom: 40px; padding-right: clamp(8px, 2.4vw, 40px); }
-.ph-wide .crumbs { grid-column: 1 / -1; margin-bottom: 4px; }
-.ph-wide h1 { grid-column: 1; }
-.ph-wide .lead { grid-column: 2; margin-top: 0; }
-.ph-wide .acts { grid-column: 2; margin-top: 4px; }
-.ph-wide .ph-pic { aspect-ratio: var(--ar, 2.4); }
-.ph-none { padding: 40px 0; background: var(--ice); }
-.ph-none .ph-txt { max-width: 900px; }
 .crumbs { margin-bottom: 24px; }
 .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .crumbs li { display: inline-flex; align-items: center; gap: 4px; font-size: 14.5px; color: var(--mute); }
@@ -730,16 +822,14 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
 }
 @media (max-width: 900px) {
   :root { --pad-x: 24px; --gut: 10px; --band: 64px; --r-xl: 28px; --r-lg: 22px; }
-  .hero5-main, .ph-side .ph-in, .pf-in, .sec-head-split, .local-in, .visite-in, .close-in, .article-in, .care-sec-in, .faq-in, .tarif-note-in,
-  .profile, .form-in, .loc-facts-in, .vsteps-in, .philo-in, .offer-split, .cab-contact-in, .form-wrap, .ph-wide .ph-txt { grid-template-columns: minmax(0, 1fr); }
-  .hero5-in, .ph-in, .pf-in { padding-inline: 10px; }
-  .hero5-txt, .ph-txt, .pf-txt { padding: 24px 12px 20px; }
-  .hero5-pic { order: -1; }
-  .ph-side .ph-pic, .ph-wide .ph-pic { aspect-ratio: var(--ar-m, 1.4); }
-  .ph-wide h1, .ph-wide .lead, .ph-wide .acts { grid-column: 1; }
-  .ph-wide .lead { margin-top: 8px; }
+  .pf-in, .sec-head-split, .local-in, .visite-in, .close-in, .article-in, .care-sec-in, .faq-in, .tarif-note-in,
+  .profile, .form-in, .loc-facts-in, .vsteps-in, .philo-in, .offer-split, .cab-contact-in, .form-wrap { grid-template-columns: minmax(0, 1fr); }
+  .ph { padding: 10px 0 0; }
+  .ph-in, .pf-in { padding-inline: 10px; }
+  .ph-txt, .pf-txt { padding: 24px 12px 28px; }
+  .ph-full .ph-art { margin: 0 10px; aspect-ratio: var(--ar-m, 1.4); border-radius: calc(var(--r-xl) - 10px); }
   .pf-pic { order: -1; aspect-ratio: 1; max-height: 440px; }
-  .hero5-tiles { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+  .hero5-tiles { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .tile { min-height: 0; padding: 22px 24px; }
   .tile-book { flex-direction: row-reverse; align-items: center; }
   .urgband-in { grid-template-columns: minmax(0, 1fr); }

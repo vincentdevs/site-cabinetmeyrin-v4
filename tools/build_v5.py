@@ -4,12 +4,10 @@ Version 5 keeps every page, text, link, photo and colour of version 4 and change
 the presentation: a new stylesheet (v5/styles.css), a leaner script (v5/script.js) and a
 few structural wrappers so the new layout can work:
 
-  * the home and team openings become a split card (text left, photo card right), and
-    the home gets a row of three tiles built from content already on the page
-    (opening hours, emergency number, online booking);
-  * the interior photo headers lose the prolonged-wall technique of version 4 and show
-    their photo in a rounded card, beside the text when the people fit in a near-square
-    frame, or as a wide banner under the text when they need a wider one.
+  * every photo header (home, team and interior pages) shows its photo in full across
+    the rounded header panel, with the text on the open wall and a per-photo zoom and
+    framing; the home gets a row of three tiles built from content already on the page
+    (opening hours, emergency number, online booking).
 
 Text is never rewritten. Run from the repository root:  python3 tools/build_v5.py
 """
@@ -20,7 +18,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DST = ROOT / "v4", ROOT / "v5"
 BASE = "/site-cabinetmeyrin-v4"
-VER = "5.0.1"
+VER = "5.1.0"
 
 if DST.exists():
     # keep the hand-written v5 stylesheet and script, rebuild everything else
@@ -43,67 +41,70 @@ def rewrite_text(s: str) -> str:
     return s
 
 
-def ar_side(scene):
-    # near-square card beside the text; wide enough that the people stay whole
-    return round(min(1.3, max(1.0, scene * 1.2)), 3)
+# Header framing, per photo (client, 2026-12-20: full photo in the header, well zoomed
+# and framed). zoom enlarges the photo from its right edge so small, far people come in
+# from the edge; zoom_y is the height that stays put, chosen so heads are never cut.
+FRAMING = {
+    "hygieniste-large": (1.25, 0.40),
+    "attente-dessins-large": (1.25, 0.75),
+    "salle-vide-large": (1.15, 0.60),
+    "basket-panier-wall": (1.10, 0.30),
+}
 
 
-def ar_wide(scene):
-    return round(max(2.3, scene * 1.12), 3)
+def fit_class(width):
+    # how wide the people are, in header heights: decides from which screen width the
+    # text can sit beside them with the people still large (see styles.css, photo headers)
+    return "f1" if width <= 1.0 else "f2" if width <= 1.3 else "f3" if width <= 1.6 else "f4"
 
 
-def ar_phone(scene, side):
-    return round(max(1.25, scene * 1.15), 3) if side else round(max(1.5, scene * 1.08), 3)
+def ar_tablet(width, ratio):
+    # stacked header on a tablet or small laptop: a wide banner, never wider than the photo
+    return round(min(ratio, max(2.4, width * 1.05)), 3)
+
+
+def ar_phone(scene):
+    # phone frame: the people stay whole, without a thin strip for the wide scenes
+    return round(min(1.9, max(1.3, scene * 1.05)), 3)
 
 
 def photo_header(soup, h):
-    """ph-wall header -> ph ph-photo (side or wide), picture moved into a card."""
+    """ph-wall header -> ph ph-full: the photo fills the header, text on the open wall."""
     style = h.get("style", "")
-    m = re.search(r"--scene:\s*([0-9.]+);\s*--ratio:\s*([0-9.]+)", style)
+    m = re.search(r"--scene:\s*([0-9.]+);\s*--ratio:\s*([0-9.]+);\s*--edge:\s*url\(([^)]*)\);\s*--top:\s*(#[0-9a-fA-F]{6})", style)
     if not m:
         return
-    scene, ratio = float(m.group(1)), float(m.group(2))
-    pic = h.select_one(".ph-art picture")
-    art = h.select_one(".ph-art")
-    if pic is None or art is None:
-        return
-    pic = pic.extract()
-    art.decompose()
-    side = scene < 1.3
-    cls = [c for c in h.get("class", []) if c not in ("ph-wall", "ph-zoom", "ph-dark")]
-    cls += ["ph-photo", "ph-side" if side else "ph-wide"]
-    h["class"] = cls
-    h["style"] = (f"--ar: {ar_side(scene) if side else ar_wide(scene)}; "
-                  f"--ar-m: {ar_phone(scene, side)}; --photo-ratio: {ratio}")
-    sizes = "(min-width: 1100px) 600px, 100vw" if side else "(min-width: 1280px) 1240px, 100vw"
-    for el in pic.find_all(["source", "img"]):
+    scene, ratio, edge, top = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
+    photo = re.search(r"/head/([^/]*)-edge\.png", edge).group(1)
+    z, zy = FRAMING.get(photo, (1.0, 0.5))
+    cls = [c for c in h.get("class", []) if c not in ("ph-wall", "ph-zoom")]
+    h["class"] = cls + ["ph-full", fit_class(scene * z)]
+    h["style"] = (f"--scene: {scene}; --ratio: {ratio}; --edge: url({edge}); --top: {top}; "
+                  f"--z: {z}; --zy: {zy}; --ar-t: {ar_tablet(scene * z, ratio)}; --ar-m: {ar_phone(scene * z)}")
+    for el in h.select(".ph-art source, .ph-art img"):
         if el.get("sizes"):
-            el["sizes"] = sizes
-    card = soup.new_tag("div", attrs={"class": "ph-pic"})
-    card.append(pic)
-    inner = h.select_one(".ph-in")
-    inner.append(card)
+            el["sizes"] = "(min-width: 900px) 80vw, 100vw"
 
 
 def cover_hero(soup, hero, lang):
-    """hero-cover -> hero5: text and photo card side by side, tiles on the home."""
+    """hero-cover -> the same full-photo header, on the team panorama."""
     is_team = "team-cover" in hero.get("class", [])
     txt = hero.select_one(".hero-txt").extract()
     pic = hero.select_one(".hero-bg picture").extract()
     for el in pic.find_all(["source", "img"]):
         if el.get("sizes"):
-            el["sizes"] = "(min-width: 1100px) 720px, 100vw"
+            el["sizes"] = "(min-width: 900px) 90vw, 100vw"
     hero.clear()
-    hero["class"] = ["hero", "hero5"] + (["hero5-team"] if is_team else ["hero5-home"])
-    wrap = soup.new_tag("div", attrs={"class": "wrap hero5-in"})
+    hero["class"] = ["hero", "hero5", "ph", "ph-full", "ph-pano", fit_class(1.488)] + (["hero5-team"] if is_team else ["hero5-home"])
+    # the group stands from 40.5% of the photo to its right edge
+    hero["style"] = "--scene: 1.488; --ratio: 2.5; --top: #F9F7F5; --z: 1; --zy: 0.5; --ar-t: 2.4; --ar-m: 1.5"
+    art = soup.new_tag("div", attrs={"class": "ph-art"})
+    art.append(pic)
+    hero.append(art)
+    wrap = soup.new_tag("div", attrs={"class": "wrap ph-in"})
+    txt["class"] = ["ph-txt", "hero5-txt"]
+    wrap.append(txt)
     hero.append(wrap)
-    main = soup.new_tag("div", attrs={"class": "hero5-main"})
-    wrap.append(main)
-    txt["class"] = ["hero5-txt"]
-    main.append(txt)
-    card = soup.new_tag("div", attrs={"class": "hero5-pic"})
-    card.append(pic)
-    main.append(card)
     if is_team:
         return
     # Tiles, from content already on the page: the hours line of the closing band,
@@ -118,13 +119,15 @@ def cover_hero(soup, hero, lang):
     urg_p = soup.select_one(".urgbar-p")
     book = txt.select_one(".acts a.btn")
     t = {"fr": ("Horaires", "Urgence dentaire"), "en": ("Opening hours", "Dental emergency")}[lang]
-    tiles = soup.new_tag("div", attrs={"class": "hero5-tiles"})
+    sec = soup.new_tag("div", attrs={"class": "tiles-sec"})
+    tiles = soup.new_tag("div", attrs={"class": "wrap hero5-tiles"})
+    sec.append(tiles)
     if hours:
         a = soup.new_tag("div", attrs={"class": "tile tile-hours"})
         k = soup.new_tag("p", attrs={"class": "tile-k"}); k.string = t[0]; a.append(k)
         v = soup.new_tag("p", attrs={"class": "tile-v"}); v.string = hours.get_text(strip=True); a.append(v)
         if addr:
-            s = soup.new_tag("p", attrs={"class": "tile-s"}); s.string = addr; a.append(s)
+            s_ = soup.new_tag("p", attrs={"class": "tile-s"}); s_.string = addr; a.append(s_)
         tiles.append(a)
     if urg:
         a = soup.new_tag("a", attrs={"class": "tile tile-urg", "href": urg["href"]})
@@ -132,7 +135,7 @@ def cover_hero(soup, hero, lang):
         num = re.sub(r"^\D+", "", urg.get_text(" ", strip=True))
         v = soup.new_tag("span", attrs={"class": "tile-v"}); v.string = num; a.append(v)
         if urg_p:
-            s = soup.new_tag("span", attrs={"class": "tile-s"}); s.string = urg_p.get_text(strip=True); a.append(s)
+            s_ = soup.new_tag("span", attrs={"class": "tile-s"}); s_.string = urg_p.get_text(strip=True); a.append(s_)
         tiles.append(a)
     if book:
         attrs = {"class": "tile tile-book", "href": book["href"]}
@@ -146,7 +149,7 @@ def cover_hero(soup, hero, lang):
         a.append(ico)
         v = soup.new_tag("span", attrs={"class": "tile-t"}); v.string = book.get_text(strip=True); a.append(v)
         tiles.append(a)
-    wrap.append(tiles)
+    hero.insert_after(sec)
 
 
 count = {"pages": 0, "photo": 0, "cover": 0}
