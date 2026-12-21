@@ -1,0 +1,4 @@
+/* Geist (SIL Open Font License 1.1, Vercel). Headings only: the "bold" weight uses the
+   ExtraBold cut and the "medium" weight the SemiBold cut, so the existing weights keep working. */
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 700; font-display: swap; src: url("/site-cabinetmeyrin-v4/assets/fonts/Geist-heading-bold.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 500; font-display: swap; src: url("/site-cabinetmeyrin-v4/assets/fonts/Geist-heading-medium.woff2") format("woff2"); }

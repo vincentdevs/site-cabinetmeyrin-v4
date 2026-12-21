@@ -38,7 +38,7 @@ def rewrite_text(s: str) -> str:
     s = s.replace("cabinetdentairemeyrin.com/v4/", "cabinetdentairemeyrin.com/v5/")
     s = re.sub(rf'{BASE}/v5/styles\.css\?v=[0-9A-Za-z.]+', f"{BASE}/v5/styles.css?v={VER}", s)
     s = re.sub(rf'{BASE}/v5/script\.js\?v=[0-9A-Za-z.]+', f"{BASE}/v5/script.js?v={VER}", s)
-    s = s.replace("PlusJakartaSans-normal-700.woff2", "Sora-normal-700.woff2")
+    s = s.replace("PlusJakartaSans-normal-700.woff2", "Geist-heading-bold.woff2")
     s = s.replace("DMSans-normal-400.woff2", "Figtree-normal-400.woff2")
     return s
 

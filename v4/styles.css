@@ -1,8 +1,8 @@
-@import url("/site-cabinetmeyrin-v4/assets/fonts/Sora.css");
+@import url("/site-cabinetmeyrin-v4/assets/fonts/Geist.css");
 @import url("/site-cabinetmeyrin-v4/assets/fonts/Figtree.css");
 /* Version 5, "Cabinet carte". Same pages, texts, photos and brand colours as version 4,
    with a newer interface kit: the page sits on a soft canvas and every section is a
-   rounded panel (white, Neon Ice tint or Twilight Indigo), Sora for headings, Figtree for
+   rounded panel (white, Neon Ice tint or Twilight Indigo), Geist for headings, Figtree for
    text, pill buttons and navigation, photos in rounded cards.
 
    Kept from the client rules of the earlier versions: brand palette only (Neon Ice,
@@ -25,7 +25,7 @@
   --btn-bg: var(--indigo); --btn-fg: #FFFFFF; --btn-hover: #000000;
   --btn2-bg: var(--ice); --btn2-fg: var(--indigo); --btn2-hover: var(--ice-2);
   --card: var(--paper); --card-2: var(--ice); --ill-ink: var(--indigo);
-  --disp: "Sora", "Helvetica Neue", Arial, sans-serif;
+  --disp: "Geist", "Helvetica Neue", Arial, sans-serif;
   --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
   --body: 17px; --lh: 1.6; --measure: 64ch;
   --wrap: 1240px; --pad-x: 32px; --gut: 16px; --band: 104px;
