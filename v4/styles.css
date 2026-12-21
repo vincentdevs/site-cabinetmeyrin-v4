@@ -946,3 +946,13 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
 .lang-cur { color: var(--indigo); font-weight: 700; }
 .lang-other { color: color-mix(in srgb, var(--indigo) 55%, #FFFFFF); font-weight: 700; }
 .lang-other:hover, .lang-other:focus-visible { background: none; color: var(--indigo); }
+
+/* Home opening (client, 2026-12-21): a wider text block so the headline, the introduction
+   and the buttons read as long horizontal lines, and a larger headline. The people keep
+   the right half of the screen. */
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.hero5-home { --Hp: min(calc(var(--H) * .9), calc((100vw - var(--tl) - clamp(640px, 42vw, 800px)) / (var(--scene) * var(--z)))); }
+  .ph-full.ph-pano.hero5-home .ph-txt { width: min(760px, calc(100% - var(--P) - 24px)); }
+  .ph-full.ph-pano.hero5-home h2.hero-title { font-size: clamp(44px, 3.9vw, 66px); }
+  .ph-full.ph-pano.hero5-home .lead { max-width: 56ch; font-size: clamp(18px, 1.35vw, 20px); }
+}

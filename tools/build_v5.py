@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # when the client asked for the new version at the address already in use).
 SRC, DST = ROOT / "src-v4", ROOT / "v5"
 BASE = "/site-cabinetmeyrin-v4"
-VER = "5.4.0"
+VER = "5.5.0"
 
 if DST.exists():
     # keep the hand-written v5 stylesheet and script, rebuild everything else
@@ -264,16 +264,17 @@ HOME = {
              big="Votre santé dentaire sur le long terme",
              desc="Cabinet dentaire dans le canton de Genève : contrôles, soins et urgences dentaires, par une "
                   "équipe qui vous suit sur le long terme. Rendez-vous en ligne.",
-             lead="Un cabinet dentaire dans le canton de Genève. Notre équipe vous écoute, vous explique ce "
-                  "qu’elle voit et vous suit sur le long terme.",
+             lead="Nous vous accueillons dans le canton de Genève. Nos médecins-dentistes et toute l’équipe "
+                  "prennent le temps de vous écouter, de vous expliquer chaque soin et de vous suivre sur "
+                  "le long terme.",
              locs="Nos cabinets"),
     "en/": dict(title="Dentist in Geneva | Dental practice and dental emergencies",
                 h1="Dentist in Geneva, dental practice and dental emergencies",
                 big="Your dental health for the long term",
                 desc="Dental practice in the canton of Geneva: check-ups, care and dental emergencies, by a team "
                      "that follows you for the long term. Book online.",
-                lead="A dental practice in the canton of Geneva. Our team listens, explains what it sees and "
-                     "follows you for the long term.",
+                lead="We welcome you in the canton of Geneva. Our dentists and the whole team take the time to "
+                     "listen, to explain each treatment and to follow you for the long term.",
                 locs="Our practices"),
 }
 MEYRIN = {
