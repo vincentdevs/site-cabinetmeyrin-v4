@@ -1078,3 +1078,21 @@ main > section, main > header, main > div, main > aside { margin: 0; border-radi
 @media (max-width: 1239px) {
   .ph-full.ph-pano.hero5-home .ph-art { min-height: 30vw; }
 }
+
+/* Home opening: more air between the keyword line, the headline, the subheadline and the
+   buttons (client, 2026-12-21). The keyword line sits higher, the buttons a little lower. */
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.hero5-home h1.kw { margin-bottom: 26px; }
+  .ph-full.ph-pano.hero5-home .lead { margin-top: 28px; }
+  .ph-full.ph-pano.hero5-home .acts { margin-top: 48px; }
+}
+@media (min-width: 1240px) and (max-height: 700px) {
+  .ph-full.ph-pano.hero5-home h1.kw { margin-bottom: 18px; }
+  .ph-full.ph-pano.hero5-home .lead { margin-top: 20px; }
+  .ph-full.ph-pano.hero5-home .acts { margin-top: 34px; }
+}
+@media (max-width: 1239px) {
+  .ph-full.ph-pano.hero5-home h1.kw { margin-bottom: 14px; }
+  .ph-full.ph-pano.hero5-home .lead { margin-top: 18px; }
+  .ph-full.ph-pano.hero5-home .acts { margin-top: 28px; }
+}
