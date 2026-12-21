@@ -362,6 +362,40 @@ for pre in LANGS:
 count["sitemap"] = len(set(sitemap))
 print(count)
 
+# Warmer opening lines on the practice-level pages (client, 2026-12-21: "pas hyper dry",
+# "Nous vous accueillons dans notre cabinet de Meyrin"). Every statement already stands on
+# the site: the location, listening and explaining, the same team from one check-up to the
+# next, the specialties under one roof. Care pages keep their clinical opening lines.
+LEADS = {
+    "meyrin": "Nous vous accueillons dans notre cabinet de Meyrin, entre l’Hôpital de La Tour et l’école des Vergers. "
+              "Notre équipe prend le temps de vous écouter et de vous expliquer chaque soin, puis vous suit d’un contrôle à l’autre.",
+    "en/meyrin": "We welcome you to our practice in Meyrin, between the Hôpital de La Tour and the Vergers school. "
+                 "Our team takes the time to listen and to explain each treatment, then follows you from one check-up to the next.",
+    "equipe": "Nous sommes une équipe de médecins-dentistes, avec un spécialiste fédéral en chirurgie orale, l’orthodontie, "
+              "l’hygiène dentaire et nos assistantes. Vous n’avez pas besoin de choisir vous-même : dites-nous ce qui vous "
+              "amène et nous vous orientons vers la personne qui pratique ce soin.",
+    "en/equipe": "We are a team of dentists, with a federally certified oral surgeon, orthodontics, dental hygiene and our "
+                 "assistants. You do not have to choose yourself: tell us what brings you in and we direct you to the person "
+                 "who provides that care.",
+    "soins": "Du contrôle régulier à la chirurgie orale, nous réunissons les soins sous un même toit. Ils sont regroupés ici "
+             "selon ce qui vous amène : un contrôle ou une dent à soigner, un enfant, une chirurgie, une dent à remplacer, "
+             "l’alignement des dents ou le sport.",
+    "en/soins": "From the regular check-up to oral surgery, we bring treatments together under one roof. They are grouped here "
+                "by what brings you in: a check-up or a tooth to treat, a child, surgery, a tooth to replace, straightening "
+                "teeth or sport. You do not need to know the name of the treatment to book.",
+    "contact": "Nous répondons volontiers à vos questions. Pour un rendez-vous, l’agenda en ligne et le téléphone sont les plus "
+               "rapides, et le formulaire sert aux questions qui peuvent attendre une réponse par courriel.",
+    "en/contact": "We are glad to answer your questions. For an appointment, the online diary and the phone are the quickest, "
+                  "and the form is for questions that can wait for an answer by email.",
+}
+for rel, text in LEADS.items():
+    f = DST / rel / "index.html"
+    sp = BeautifulSoup(f.read_text(encoding="utf-8"), "html.parser")
+    lead = sp.select_one("main .lead")
+    assert lead is not None, rel
+    lead.string = text
+    f.write_text(str(sp), encoding="utf-8")
+
 # The new version is also served at /v4/, the address the client already uses and has
 # shared: the same pages with /v5/ paths rewritten to /v4/.
 OLD = ROOT / "v4"

@@ -1020,7 +1020,7 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
   .ph-full.ph-pano.f3 { --sh: 0px; }
   .ph-full.ph-pano.hero5-home { --sh: clamp(0px, calc((100vw - 1500px) / 2), 170px); }
   .ph-full.ph-pano.f3 .ph-txt,
-  .ph-full.ph-pano.hero5-home .ph-txt { margin-left: calc(-1 * var(--sh)); width: min(640px, calc(100vw - var(--P) - var(--tl) + var(--sh) - 12px)); }
+  .ph-full.ph-pano.hero5-home .ph-txt { margin-left: calc(-1 * var(--sh)); width: min(640px, calc(100vw - var(--P) - var(--tl) + var(--sh) - 40px)); }
 }
 @media (min-width: 1240px) {
   .ph-full.ph-pano.hero5-home h2.hero-title { max-width: none; font-size: clamp(36px, 3vw, 58px); }
