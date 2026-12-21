@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DST = ROOT / "v4", ROOT / "v5"
 BASE = "/site-cabinetmeyrin-v4"
-VER = "5.1.0"
+VER = "5.2.0"
 
 if DST.exists():
     # keep the hand-written v5 stylesheet and script, rebuild everything else
@@ -172,4 +172,175 @@ for f in sorted(DST.rglob("*")):
         count["pages"] += 1
     f.write_text(s, encoding="utf-8")
 
+
+# ---------------------------------------------------------------------------------
+# SEO structure (client, 2026-12-21). One page per keyword:
+#   * the home targets the region ("dentiste Genève"): a short H1 with the keyword
+#     above the welcome headline, which becomes the large H2;
+#   * the practice page moves to /meyrin/ ("dentiste Meyrin") and takes the home photo;
+#     /cabinets/ redirects there while Meyrin is the only practice;
+#   * care URLs lose "-meyrin" (they will serve several practices) and the four
+#     treatments that had two pages on one keyword are merged into one;
+#   * old addresses keep a redirect page; sitemap.xml lists the final pages.
+# No clinical wording is written here: merged pages keep their own sections.
+MERGE = {  # detail page -> page that keeps the keyword
+    "soins/urgence-dentaire-meyrin": "urgences",
+    "soins/implant-dentaire-meyrin": "soins/implants-dentaires",
+    "soins/dentiste-enfant-meyrin": "soins/dentiste-enfants",
+    "soins/chirurgie-orale-meyrin": "soins/chirurgie-orale",
+}
+MOVE = {"cabinets/meyrin": "meyrin"}
+for d in sorted((DST / "soins").iterdir()):
+    key = f"soins/{d.name}"
+    if d.is_dir() and d.name.endswith("-meyrin") and key not in MERGE:
+        MOVE[key] = f"soins/{d.name[:-len('-meyrin')]}"
+REDIRECT = {**MERGE, **MOVE, "cabinets": "meyrin"}
+LANGS = ("", "en/")
+
+
+def load(path):
+    return BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+
+
+def save(path, soup):
+    out = str(soup)
+    if not out.lstrip().lower().startswith("<!doctype"):
+        out = "<!DOCTYPE html>\n" + out
+    path.write_text(out, encoding="utf-8")
+
+
+for pre in LANGS:
+    for detail, hub in MERGE.items():
+        dp, hp = DST / pre / detail / "index.html", DST / pre / hub / "index.html"
+        ds, hs = load(dp), load(hp)
+        anchor = hs.main.select_one(":scope > .others, :scope > .faq, :scope > .close")
+        for sec in ds.main.select(":scope > section.article, :scope > section.faq"):
+            if "faq" in sec.get("class", []) and hs.main.select_one(":scope > .faq"):
+                continue
+            sec = sec.extract()
+            anchor.insert_before(sec) if anchor else hs.main.append(sec)
+        for a in hs.main.select(".care-row a"):
+            if a.get("href", "").rstrip("/").endswith(detail):
+                a.find_parent("li").decompose()
+        save(hp, hs)
+        shutil.rmtree(DST / pre / detail)
+    for old, new in MOVE.items():
+        (DST / pre / new).parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(DST / pre / old), str(DST / pre / new))
+    shutil.rmtree(DST / pre / "cabinets")
+
+# every link, canonical, hreflang and search entry follows the new addresses
+pairs = sorted(((f"/v5/{pre}{o}/", f"/v5/{pre}{n}/") for pre in LANGS for o, n in REDIRECT.items()),
+               key=lambda t: -len(t[0]))
+for f in DST.rglob("*"):
+    if f.is_file() and f.suffix in (".html", ".json"):
+        t = f.read_text(encoding="utf-8")
+        for o, n in pairs:
+            t = t.replace(o, n)
+        f.write_text(t, encoding="utf-8")
+
+SITE = "https://www.cabinetdentairemeyrin.com"
+for pre in LANGS:
+    for old, new in REDIRECT.items():
+        d = DST / pre / old
+        d.mkdir(parents=True, exist_ok=True)
+        to = f"{BASE}/v5/{pre}{new}/"
+        (d / "index.html").write_text(
+            f'<!DOCTYPE html>\n<html lang="{"en" if pre else "fr"}"><head><meta charset="utf-8">'
+            f'<title>Redirection</title><meta name="robots" content="noindex">'
+            f'<link rel="canonical" href="{SITE}/v5/{pre}{new}/">'
+            f'<meta http-equiv="refresh" content="0; url={to}"></head>'
+            f'<body><p><a href="{to}">{to}</a></p></body></html>\n', encoding="utf-8")
+
+HOME = {
+    "": dict(title="Dentiste à Genève (Meyrin) | Cabinet Dentaire Meyrin",
+             h1="Dentiste à Genève, cabinet médico-dentaire à Meyrin",
+             desc="Cabinet médico-dentaire à Meyrin, dans le canton de Genève. Une équipe qui explique, "
+                  "qui vous suit dans la durée et vous laisse décider. Rendez-vous en ligne.",
+             lead="Nous sommes un cabinet médico-dentaire à Meyrin, dans le canton de Genève. Nous prenons le temps "
+                  "de vous écouter et de vous expliquer ce que nous voyons, puis nous cherchons avec vous une solution "
+                  "qui tienne dans la durée. Nous préférons vous suivre pendant des années plutôt que vous voir une "
+                  "seule fois, et vous décidez de chaque étape."),
+    "en/": dict(title="Dentist in Geneva (Meyrin) | Cabinet Dentaire Meyrin",
+                h1="Dentist in Geneva, medical-dental practice in Meyrin",
+                desc="Medical-dental practice in Meyrin, in the canton of Geneva. A team that explains, follows you "
+                     "over the years and lets you decide. Book online.",
+                lead="We are a medical-dental practice in Meyrin, in the canton of Geneva. We take the time to listen "
+                     "and to explain what we see, then we look with you for a solution that will last. We would rather "
+                     "follow you for years than see you once, and you decide every step."),
+}
+MEYRIN = {
+    "": dict(title="Dentiste à Meyrin | Cabinet médico-dentaire"),
+    "en/": dict(title="Dentist in Meyrin | Medical-dental practice"),
+}
+PLACE = {"": (" à Meyrin", " à Genève (Meyrin)"), "en/": (" in Meyrin", " in Geneva (Meyrin)")}
+
+
+def set_meta(soup, title=None, desc=None):
+    if title:
+        soup.title.string = title
+        og = soup.find("meta", attrs={"property": "og:title"})
+        if og:
+            og["content"] = title
+    if desc:
+        for sel in ({"name": "description"}, {"property": "og:description"}):
+            m = soup.find("meta", attrs=sel)
+            if m:
+                m["content"] = desc
+
+
+sitemap = []
+for pre in LANGS:
+    # home: keyword H1 above the welcome headline, which becomes the large H2
+    hp = DST / pre / "index.html"
+    hs = load(hp)
+    h = HOME[pre]
+    set_meta(hs, h["title"], h["desc"])
+    big = hs.select_one(".hero-head h1")
+    big.name = "h2"
+    big["class"] = ["hero-title"]
+    kw = hs.new_tag("h1", attrs={"class": "kw"})
+    kw.string = h["h1"]
+    big.insert_before(kw)
+    hs.select_one(".hero-head .lead").string = h["lead"]
+    home_art = hs.select_one(".hero5 .ph-art")
+    home_style = hs.select_one(".hero5")["style"]
+    save(hp, hs)
+
+    # practice page: its keyword title and the home photo
+    mp = DST / pre / "meyrin" / "index.html"
+    ms = load(mp)
+    set_meta(ms, MEYRIN[pre]["title"])
+    head = ms.main.select_one(":scope > header.ph")
+    head.select_one(".ph-art").replace_with(BeautifulSoup(str(home_art), "html.parser"))
+    head["class"] = ["ph", "ph-full", "ph-pano", "f3"]
+    head["style"] = home_style
+    save(mp, ms)
+
+    # care and emergency pages: the region in the title and the H1, Meyrin kept beside it
+    a, b = PLACE[pre]
+    for f in sorted(list((DST / pre / "soins").rglob("index.html")) + [DST / pre / "urgences" / "index.html"]):
+        t = f.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in t:
+            continue
+        cs = BeautifulSoup(t, "html.parser")
+        if a in cs.title.get_text():
+            set_meta(cs, cs.title.get_text().replace(a, b, 1))
+        h1 = cs.find("h1")
+        if h1 and a in h1.get_text() and not h1.find(True):
+            h1.string = h1.get_text().replace(a, b, 1)
+        save(f, cs)
+
+    for f in sorted((DST / pre).rglob("index.html")):
+        if pre == "" and f.relative_to(DST).parts[0] == "en":
+            continue
+        if 'http-equiv="refresh"' in f.read_text(encoding="utf-8"):
+            continue
+        rel = f.parent.relative_to(DST).as_posix()
+        sitemap.append(f"{SITE}/v5/" + ("" if rel == "." else rel + "/"))
+
+(DST / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc></url>\n" for u in sorted(set(sitemap))) + "</urlset>\n", encoding="utf-8")
+count["sitemap"] = len(set(sitemap))
 print(count)
