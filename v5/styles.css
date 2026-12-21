@@ -956,3 +956,18 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
   .ph-full.ph-pano.hero5-home h2.hero-title { font-size: clamp(44px, 3.9vw, 66px); }
   .ph-full.ph-pano.hero5-home .lead { max-width: 56ch; font-size: clamp(18px, 1.35vw, 20px); }
 }
+
+/* Team panorama (client, 2026-12-21): the left of the photo stays visible. The photo only
+   fades at its own left edge, and the veil that keeps the text readable is light, stops
+   before the first person and clears toward the bottom, where there is no text. */
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.f3 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, #000 14%); mask: linear-gradient(90deg, transparent 0, #000 14%); }
+  .ph-full.ph-pano.f3::before {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--top) 62%, transparent) 0, color-mix(in srgb, var(--top) 50%, transparent) calc(100% - var(--P) - 180px), transparent calc(100% - var(--P) - 10px));
+    -webkit-mask: linear-gradient(to bottom, #000 0, #000 72%, transparent 96%); mask: linear-gradient(to bottom, #000 0, #000 72%, transparent 96%);
+  }
+}
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.hero5-home .lead { font-size: 17px; line-height: 1.6; }
+  .ph-full.ph-pano.hero5-home .acts { margin-top: 44px; }
+}
