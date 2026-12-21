@@ -1041,3 +1041,9 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
 .foot-slogan { margin-top: 24px; font-family: var(--disp); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -.03em; color: var(--neon); }
 .foot-slogan + .foot-hook { margin-top: 12px; font-family: var(--sans); font-weight: 400; font-size: 16px; letter-spacing: 0; line-height: 1.5; color: #FFFFFF; max-width: 34ch; }
 .foot-slogan + .foot-hook strong { font-weight: 400; }
+
+/* Full-width bands (client, 2026-12-21): the large sections, the footer and the header bar
+   are the page ground, so they run edge to edge with square corners. Cards inside keep
+   their rounded corners. */
+main > section, main > header, main > div, main > aside { margin: 0; border-radius: 0; }
+.foot { margin: 0; border-radius: 0; }
