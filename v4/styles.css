@@ -971,3 +971,16 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
   .ph-full.ph-pano.hero5-home .lead { font-size: 17px; line-height: 1.6; }
   .ph-full.ph-pano.hero5-home .acts { margin-top: 44px; }
 }
+
+/* Home opening, second pass (client, 2026-12-21): the team about 30% larger, the text a
+   little further left and slightly larger, less empty space above the photo. */
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.hero5-home {
+    --tl: max(var(--pad-x), calc((100vw - 1400px) / 2 + var(--pad-x)));
+    --Hp: min(calc(var(--H) * .9), calc((100vw - var(--tl) - clamp(500px, 36vw, 700px)) / (var(--scene) * var(--z))));
+  }
+  .ph-full.ph-pano.hero5-home .ph-txt { width: min(720px, calc(100% - var(--P) - 16px)); }
+  .ph-full.ph-pano.hero5-home h2.hero-title { font-size: clamp(44px, 3.6vw, 66px); }
+  .ph-full.ph-pano.hero5-home .lead { font-size: clamp(17px, 1.3vw, 19px); }
+  .ph-full.ph-pano.hero5-home .acts { margin-top: 36px; }
+}
