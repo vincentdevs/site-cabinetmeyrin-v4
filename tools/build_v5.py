@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # when the client asked for the new version at the address already in use).
 SRC, DST = ROOT / "src-v4", ROOT / "v5"
 BASE = "/site-cabinetmeyrin-v4"
-VER = "5.3.0"
+VER = "5.4.0"
 
 if DST.exists():
     # keep the hand-written v5 stylesheet and script, rebuild everything else
@@ -198,6 +198,7 @@ for d in sorted((DST / "soins").iterdir()):
         MOVE[key] = f"soins/{d.name[:-len('-meyrin')]}"
 REDIRECT = {**MERGE, **MOVE, "cabinets": "meyrin"}
 LANGS = ("", "en/")
+LOCS = {}  # the practice cards of the old /cabinets/ page, reused on the home
 
 
 def load(path):
@@ -229,6 +230,7 @@ for pre in LANGS:
     for old, new in MOVE.items():
         (DST / pre / new).parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(DST / pre / old), str(DST / pre / new))
+    LOCS[pre] = str(load(DST / pre / "cabinets" / "index.html").main.select_one(":scope > section.locs"))
     shutil.rmtree(DST / pre / "cabinets")
 
 # every link, canonical, hreflang and search entry follows the new addresses
@@ -254,24 +256,25 @@ for pre in LANGS:
             f'<meta http-equiv="refresh" content="0; url={to}"></head>'
             f'<body><p><a href="{to}">{to}</a></p></body></html>\n', encoding="utf-8")
 
+# The home is the regional page (client, 2026-12-21): it names Geneva, not one practice,
+# and sends visitors on to the practice pages through the "Nos cabinets" section.
 HOME = {
-    "": dict(title="Dentiste à Genève (Meyrin) | Cabinet Dentaire Meyrin",
-             h1="Dentiste à Genève, cabinet médico-dentaire à Meyrin",
+    "": dict(title="Dentiste à Genève | Cabinet dentaire et urgences dentaires",
+             h1="Dentiste à Genève, cabinet dentaire et urgences dentaires",
              big="Votre santé dentaire sur le long terme",
-             desc="Cabinet médico-dentaire à Meyrin, dans le canton de Genève. Une équipe qui explique, "
-                  "qui vous suit dans la durée et vous laisse décider. Rendez-vous en ligne.",
-             lead="Nous sommes un cabinet médico-dentaire à Meyrin, dans le canton de Genève. Nous prenons le temps "
-                  "de vous écouter et de vous expliquer ce que nous voyons, puis nous cherchons avec vous une solution "
-                  "qui tienne dans la durée. Nous préférons vous suivre pendant des années plutôt que vous voir une "
-                  "seule fois, et vous décidez de chaque étape."),
-    "en/": dict(title="Dentist in Geneva (Meyrin) | Cabinet Dentaire Meyrin",
-                h1="Dentist in Geneva, medical-dental practice in Meyrin",
+             desc="Cabinet dentaire dans le canton de Genève : contrôles, soins et urgences dentaires, par une "
+                  "équipe qui vous suit sur le long terme. Rendez-vous en ligne.",
+             lead="Un cabinet dentaire dans le canton de Genève. Notre équipe vous écoute, vous explique ce "
+                  "qu’elle voit et vous suit sur le long terme.",
+             locs="Nos cabinets"),
+    "en/": dict(title="Dentist in Geneva | Dental practice and dental emergencies",
+                h1="Dentist in Geneva, dental practice and dental emergencies",
                 big="Your dental health for the long term",
-                desc="Medical-dental practice in Meyrin, in the canton of Geneva. A team that explains, follows you "
-                     "over the years and lets you decide. Book online.",
-                lead="We are a medical-dental practice in Meyrin, in the canton of Geneva. We take the time to listen "
-                     "and to explain what we see, then we look with you for a solution that will last. We would rather "
-                     "follow you for years than see you once, and you decide every step."),
+                desc="Dental practice in the canton of Geneva: check-ups, care and dental emergencies, by a team "
+                     "that follows you for the long term. Book online.",
+                lead="A dental practice in the canton of Geneva. Our team listens, explains what it sees and "
+                     "follows you for the long term.",
+                locs="Our practices"),
 }
 MEYRIN = {
     "": dict(title="Dentiste à Meyrin | Cabinet médico-dentaire"),
@@ -308,6 +311,14 @@ for pre in LANGS:
     kw.string = h["h1"]
     big.insert_before(kw)
     hs.select_one(".hero-head .lead").string = h["lead"]
+    locs = LOCS[pre]
+    for o, n in pairs:
+        locs = locs.replace(o, n)
+    locs = BeautifulSoup(locs, "html.parser").section
+    if not locs.find("h2"):
+        t = hs.new_tag("h2"); t.string = h["locs"]
+        locs.select_one(".wrap").insert(0, t)
+    hs.main.select_one(":scope > .tiles-sec").insert_after(locs)
     home_art = hs.select_one(".hero5 .ph-art")
     home_style = hs.select_one(".hero5")["style"]
     save(hp, hs)

@@ -252,7 +252,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
 .ph h1 { font-size: clamp(34px, 3.6vw, 58px); }
 /* Keyword heading (SEO, 2026-12-21): the H1 names the page and the place in one short line,
    fully visible, above the welcome headline, which is the large H2. */
-.ph h1.kw { margin-bottom: 14px; font-family: var(--sans); font-size: 17px !important; line-height: 1.4; font-weight: 700; letter-spacing: 0; color: var(--indigo); }
+.ph h1.kw { margin-bottom: 12px; font-family: var(--sans); font-size: 15px !important; line-height: 1.4; font-weight: 400; letter-spacing: 0; color: var(--mute); }
 .ph h2.hero-title { font-size: clamp(34px, 3vw, 52px); line-height: 1.04; letter-spacing: -.04em; }
 .ph .lead { margin-top: 20px; }
 .ph-art { position: relative; overflow: hidden; }
@@ -921,3 +921,7 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
    top 5% of the photo, which is plain white sky, above the mountain and the heads. */
 .ph-full:not(.ph-pano) .ph-art { -webkit-mask: none !important; mask: none !important; }
 @media (max-width: 600px) { .mark img { height: 36px; } }
+
+/* home: the practices section under the tiles */
+.locs { padding: 72px 0; }
+.locs h2 { margin-bottom: 32px; }
