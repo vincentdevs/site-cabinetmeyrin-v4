@@ -1156,3 +1156,13 @@ main > section, main > header, main > div, main > aside { margin: 0; border-radi
 .search-btn:hover { color: var(--indigo-2, #3A4A7A); }
 body.search-open .search-btn { background: none; color: var(--indigo); }
 .search-btn svg { width: 22px; height: 22px; }
+
+/* Menu items with a sub-menu (client, 2026-12-21): the highlight wraps the label and its
+   arrow together, so the label is centred in the pill instead of sitting beside the arrow. */
+.nav .has-sub { border-radius: var(--pill); }
+.nav .has-sub > a, .nav .has-sub > a:hover, .nav .has-sub > a[aria-current="page"] { background: none; padding: 10px 2px 10px 16px; }
+.nav .has-sub > .sub-btn { margin-right: 8px; }
+.nav .has-sub:hover, .nav .has-sub.open { background: var(--ice); }
+.nav .has-sub:has(> a[aria-current="page"]) { background: var(--indigo); }
+.nav .has-sub:has(> a[aria-current="page"]) > a { color: #FFFFFF; }
+.nav .has-sub:has(> a[aria-current="page"]) > .sub-btn { color: #FFFFFF; }
