@@ -938,3 +938,11 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
 .ql-pic { border-radius: 50%; }
 .pf-pic { aspect-ratio: 1; width: min(100%, 420px); margin: 0 auto; border-radius: 50%; }
 @media (max-width: 900px) { .pf-pic { max-height: none; width: min(70%, 300px); margin: 24px auto 0; } .tc-grid { row-gap: 28px; } }
+
+/* Language switch (client, 2026-12-21): plain text, no pill and no disc. The current
+   language is dark, the other one lighter; hovering or focusing the other darkens it. */
+.lang-switch { background: none; padding: 0; gap: 2px; height: auto; }
+.lang-cur, .lang-other { background: none; min-width: 0; height: auto; padding: 8px 6px; border-radius: 6px; font-size: 15.5px; }
+.lang-cur { color: var(--indigo); font-weight: 700; }
+.lang-other { color: color-mix(in srgb, var(--indigo) 55%, #FFFFFF); font-weight: 700; }
+.lang-other:hover, .lang-other:focus-visible { background: none; color: var(--indigo); }
