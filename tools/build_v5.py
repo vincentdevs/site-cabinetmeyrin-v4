@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DST = ROOT / "v4", ROOT / "v5"
 BASE = "/site-cabinetmeyrin-v4"
-VER = "5.2.0"
+VER = "5.2.1"
 
 if DST.exists():
     # keep the hand-written v5 stylesheet and script, rebuild everything else
@@ -255,6 +255,7 @@ for pre in LANGS:
 HOME = {
     "": dict(title="Dentiste à Genève (Meyrin) | Cabinet Dentaire Meyrin",
              h1="Dentiste à Genève, cabinet médico-dentaire à Meyrin",
+             big="Votre santé dentaire sur le long terme",
              desc="Cabinet médico-dentaire à Meyrin, dans le canton de Genève. Une équipe qui explique, "
                   "qui vous suit dans la durée et vous laisse décider. Rendez-vous en ligne.",
              lead="Nous sommes un cabinet médico-dentaire à Meyrin, dans le canton de Genève. Nous prenons le temps "
@@ -263,6 +264,7 @@ HOME = {
                   "seule fois, et vous décidez de chaque étape."),
     "en/": dict(title="Dentist in Geneva (Meyrin) | Cabinet Dentaire Meyrin",
                 h1="Dentist in Geneva, medical-dental practice in Meyrin",
+                big="Your dental health for the long term",
                 desc="Medical-dental practice in Meyrin, in the canton of Geneva. A team that explains, follows you "
                      "over the years and lets you decide. Book online.",
                 lead="We are a medical-dental practice in Meyrin, in the canton of Geneva. We take the time to listen "
@@ -299,6 +301,7 @@ for pre in LANGS:
     big = hs.select_one(".hero-head h1")
     big.name = "h2"
     big["class"] = ["hero-title"]
+    big.string = h["big"]
     kw = hs.new_tag("h1", attrs={"class": "kw"})
     kw.string = h["h1"]
     big.insert_before(kw)
