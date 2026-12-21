@@ -1166,3 +1166,10 @@ body.search-open .search-btn { background: none; color: var(--indigo); }
 .nav .has-sub:has(> a[aria-current="page"]) { background: var(--indigo); }
 .nav .has-sub:has(> a[aria-current="page"]) > a { color: #FFFFFF; }
 .nav .has-sub:has(> a[aria-current="page"]) > .sub-btn { color: #FFFFFF; }
+
+/* Home info cards: the strip keeps the same frame on every side (top, bottom, left, right),
+   so the cards never touch the screen edges or the section below. */
+main > .tiles-sec { margin: 0 !important; padding: var(--gut); }
+@media (max-width: 1100px) { main > .tiles-sec { padding: 10px var(--gut) var(--gut); } }
+.tile-v { text-wrap: balance; }
+@media (min-width: 1101px) { .tile-v { font-size: clamp(20px, 1.6vw, 26px); } }
