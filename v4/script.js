@@ -239,9 +239,9 @@
   if (!top) return;
   var set = function () {
     document.documentElement.style.setProperty('--hh', top.offsetHeight + 'px');
-    /* --hdr: everything above the home opening (urgency bar and header), so the opening can
-       end exactly at the bottom of the window */
-    var hero = document.querySelector('.hero5-home');
+    /* --hdr: everything above the opening (urgency bar and header), so the opening of every
+       page can end exactly at the bottom of the window */
+    var hero = document.querySelector('main > .ph-full');
     if (hero) document.documentElement.style.setProperty('--hdr', Math.round(hero.getBoundingClientRect().top + window.scrollY) + 'px');
   };
   set();
