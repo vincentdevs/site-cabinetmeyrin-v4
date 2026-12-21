@@ -48,10 +48,14 @@ def rewrite_text(s: str) -> str:
 # from the edge; zoom_y is the height that stays put, chosen so heads are never cut.
 FRAMING = {
     "hygieniste-large": (1.25, 0.40),
-    "attente-dessins-large": (1.25, 0.75),
-    "salle-vide-large": (1.15, 0.60),
+    "attente-dessins-large": (1.08, 0.10),   # frames on the wall stay whole at the top
+    "salle-vide-large": (1.10, 0.0),        # the painting stays whole at the top
     "basket-panier-wall": (1.10, 0.30),
 }
+
+# Phone crop wide enough to keep a wall object whole (client, 2026-12-21).
+PHONE_AR = {"salle-vide-large": 1.5}
+TABLET_AR = {"salle-vide-large": 1.9}
 
 
 def fit_class(width):
@@ -82,7 +86,7 @@ def photo_header(soup, h):
     cls = [c for c in h.get("class", []) if c not in ("ph-wall", "ph-zoom")]
     h["class"] = cls + ["ph-full", fit_class(scene * z)]
     h["style"] = (f"--scene: {scene}; --ratio: {ratio}; --edge: url({edge}); --top: {top}; "
-                  f"--z: {z}; --zy: {zy}; --ar-t: {ar_tablet(scene * z, ratio)}; --ar-m: {ar_phone(scene * z)}")
+                  f"--z: {z}; --zy: {zy}; --ar-t: {TABLET_AR.get(photo) or ar_tablet(scene * z, ratio)}; --ar-m: {PHONE_AR.get(photo) or ar_phone(scene * z)}")
     for el in h.select(".ph-art source, .ph-art img"):
         if el.get("sizes"):
             el["sizes"] = "(min-width: 900px) 80vw, 100vw"
@@ -395,6 +399,16 @@ for rel, text in LEADS.items():
     assert lead is not None, rel
     lead.string = text
     f.write_text(str(sp), encoding="utf-8")
+
+# Slogan in the footer of every page (client, 2026-12-21): "Le soin qui vous suit".
+SLOGAN = {"fr": "Le soin qui vous suit", "en": "Care that follows you"}
+for f in DST.rglob("*.html"):
+    t = f.read_text(encoding="utf-8")
+    if '<p class="foot-hook">' not in t:
+        continue
+    lang = "en" if "/en/" in f.as_posix().replace(DST.as_posix(), "") + "/" else "fr"
+    t = t.replace('<p class="foot-hook">', f'<p class="foot-slogan">{SLOGAN[lang]}</p>\n<p class="foot-hook">', 1)
+    f.write_text(t, encoding="utf-8")
 
 # The new version is also served at /v4/, the address the client already uses and has
 # shared: the same pages with /v5/ paths rewritten to /v4/.

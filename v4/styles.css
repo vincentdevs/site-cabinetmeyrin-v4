@@ -1029,3 +1029,15 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
 /* Round portraits never touch (client, 2026-12-21): each keeps clear air on both sides. */
 .tc-pic, .person .disc { width: min(calc(100% - 36px), 200px); }
 @media (max-width: 700px) { .tc-pic, .person .disc { width: min(calc(100% - 28px), 180px); } }
+
+/* Practice card: the photo runs to the card's edges, with no dark frame around it
+   (client, 2026-12-21). */
+.loc-link { padding: 0; gap: 0; overflow: hidden; }
+.loc-pic { border-radius: 0; aspect-ratio: auto; min-height: 320px; height: 100%; }
+.loc-body { padding: 40px 36px; }
+@media (max-width: 900px) { .loc-pic { aspect-ratio: 5 / 4; min-height: 0; height: auto; } .loc-body { padding: 28px 24px; } }
+
+/* Footer slogan (client, 2026-12-21). */
+.foot-slogan { margin-top: 24px; font-family: var(--disp); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -.03em; color: var(--neon); }
+.foot-slogan + .foot-hook { margin-top: 12px; font-family: var(--sans); font-weight: 400; font-size: 16px; letter-spacing: 0; line-height: 1.5; color: #FFFFFF; max-width: 34ch; }
+.foot-slogan + .foot-hook strong { font-weight: 400; }
