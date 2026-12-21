@@ -16,7 +16,9 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC, DST = ROOT / "v4", ROOT / "v5"
+# src-v4 holds the version 4 pages the build starts from (it was /v4/ until 2026-12-21,
+# when the client asked for the new version at the address already in use).
+SRC, DST = ROOT / "src-v4", ROOT / "v5"
 BASE = "/site-cabinetmeyrin-v4"
 VER = "5.3.0"
 
@@ -347,3 +349,14 @@ for pre in LANGS:
     + "".join(f"  <url><loc>{u}</loc></url>\n" for u in sorted(set(sitemap))) + "</urlset>\n", encoding="utf-8")
 count["sitemap"] = len(set(sitemap))
 print(count)
+
+# The new version is also served at /v4/, the address the client already uses and has
+# shared: the same pages with /v5/ paths rewritten to /v4/.
+OLD = ROOT / "v4"
+if OLD.exists():
+    shutil.rmtree(OLD)
+shutil.copytree(DST, OLD)
+for f in OLD.rglob("*"):
+    if f.is_file() and f.suffix in (".html", ".json", ".xml", ".txt", ".js", ".css"):
+        f.write_text(f.read_text(encoding="utf-8").replace("/v5/", "/v4/"), encoding="utf-8")
+print("also published at /v4/")
