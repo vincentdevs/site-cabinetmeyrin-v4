@@ -237,7 +237,13 @@
 (function () {
   var top = document.querySelector('.top');
   if (!top) return;
-  var set = function () { document.documentElement.style.setProperty('--hh', top.offsetHeight + 'px'); };
+  var set = function () {
+    document.documentElement.style.setProperty('--hh', top.offsetHeight + 'px');
+    /* --hdr: everything above the home opening (urgency bar and header), so the opening can
+       end exactly at the bottom of the window */
+    var hero = document.querySelector('.hero5-home');
+    if (hero) document.documentElement.style.setProperty('--hdr', Math.round(hero.getBoundingClientRect().top + window.scrollY) + 'px');
+  };
   set();
   window.addEventListener('resize', set);
 })();

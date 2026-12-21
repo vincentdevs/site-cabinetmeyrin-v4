@@ -1047,3 +1047,34 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
    their rounded corners. */
 main > section, main > header, main > div, main > aside { margin: 0; border-radius: 0; }
 .foot { margin: 0; border-radius: 0; }
+
+/* Home opening fills the first screen exactly (client, 2026-12-21): the header ends at the
+   bottom of the window on every screen, so the next section only appears on scroll. The
+   photo covers the header; the team is capped at 72% of the width so the text keeps room. */
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.hero5-home {
+    --H: max(440px, calc(100svh - var(--hdr, var(--hh))));
+    --Hp: clamp(calc(100vw / (var(--ratio) * var(--z))), var(--H), calc(.72 * 100vw / (var(--scene) * var(--z))));
+    height: var(--H); min-height: 0; overflow: hidden;
+  }
+}
+@media (max-width: 1239px) {
+  .ph-full.ph-pano.hero5-home { display: flex; flex-direction: column; min-height: calc(100svh - var(--hdr, var(--hh))); padding-top: 0; }
+  .ph-full.ph-pano.hero5-home .ph-art { flex: 1 1 auto; aspect-ratio: auto; min-height: 42vw; margin: 0; border-radius: 0; }
+  .ph-full.ph-pano.hero5-home .ph-art picture, .ph-full.ph-pano.hero5-home .ph-art img { position: absolute; inset: 0; }
+}
+:root { --hdr: calc(var(--hh) + 40px); }
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.hero5-home { --sh: max(0px, calc((100vw - 1400px) / 2 - 16px)); }
+  .ph-full.ph-pano.hero5-home .ph-txt { margin-left: calc(-1 * var(--sh)); width: min(680px, calc(100vw - var(--P) - 2 * var(--pad-x) - 24px)); }
+  .ph-full.ph-pano.hero5-home .acts { flex-wrap: nowrap; }
+}
+@media (min-width: 1240px) and (max-height: 700px) {
+  .ph-full.ph-pano.hero5-home h2.hero-title { font-size: clamp(30px, 2.7vw, 40px); }
+  .ph-full.ph-pano.hero5-home .lead { margin-top: 14px; font-size: 15.5px; line-height: 1.5; }
+  .ph-full.ph-pano.hero5-home .acts { margin-top: 20px; }
+  .ph-full.ph-pano.hero5-home .btn { min-height: 46px; padding: 10px 22px; font-size: 15px; }
+}
+@media (max-width: 1239px) {
+  .ph-full.ph-pano.hero5-home .ph-art { min-height: 30vw; }
+}
