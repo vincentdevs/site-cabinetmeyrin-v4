@@ -268,7 +268,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
    Below that width the header is stacked: the photo card first, then the text. */
 @media (min-width: 1000px) {
   .ph-full.f1 {
-    --tl: max(calc(var(--gut) + 48px), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
+    --tl: max(var(--pad-x), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
     --H: min(clamp(480px, 36vw, 640px), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z))));
     --W: calc(var(--H) * var(--z) * var(--ratio));
     --P: calc(var(--H) * var(--z) * var(--scene));
@@ -280,7 +280,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
   .ph-full.f1 .ph-edge { display: block; position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--W) - 2px); background: var(--edge) 0 0 / 100% 100% no-repeat; }
   .ph-full.f1::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(90deg, color-mix(in srgb, var(--top) 72%, transparent) 0, color-mix(in srgb, var(--top) 55%, transparent) calc(100% - var(--P) - 160px), transparent calc(100% - var(--P) - 24px)); }
-  .ph-full.f1 .ph-in { width: 100%; padding: 48px 0 48px calc(var(--tl) - var(--gut)); }
+  .ph-full.f1 .ph-in { width: 100%; padding: 48px 0 48px var(--tl); }
   .ph-full.f1 .ph-txt { width: min(620px, calc(100% - var(--P) - 56px)); padding: 0; }
   .ph-full.f1 .crumbs a { background: color-mix(in srgb, #FFFFFF 78%, transparent); }
   .ph-pano.f1 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); }
@@ -291,7 +291,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
 }
 @media (min-width: 1120px) {
   .ph-full.f2 {
-    --tl: max(calc(var(--gut) + 48px), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
+    --tl: max(var(--pad-x), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
     --H: min(clamp(480px, 36vw, 640px), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z))));
     --W: calc(var(--H) * var(--z) * var(--ratio));
     --P: calc(var(--H) * var(--z) * var(--scene));
@@ -303,7 +303,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
   .ph-full.f2 .ph-edge { display: block; position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--W) - 2px); background: var(--edge) 0 0 / 100% 100% no-repeat; }
   .ph-full.f2::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(90deg, color-mix(in srgb, var(--top) 72%, transparent) 0, color-mix(in srgb, var(--top) 55%, transparent) calc(100% - var(--P) - 160px), transparent calc(100% - var(--P) - 24px)); }
-  .ph-full.f2 .ph-in { width: 100%; padding: 48px 0 48px calc(var(--tl) - var(--gut)); }
+  .ph-full.f2 .ph-in { width: 100%; padding: 48px 0 48px var(--tl); }
   .ph-full.f2 .ph-txt { width: min(620px, calc(100% - var(--P) - 56px)); padding: 0; }
   .ph-full.f2 .crumbs a { background: color-mix(in srgb, #FFFFFF 78%, transparent); }
   .ph-pano.f2 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); }
@@ -314,7 +314,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
 }
 @media (min-width: 1240px) {
   .ph-full.f3 {
-    --tl: max(calc(var(--gut) + 48px), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
+    --tl: max(var(--pad-x), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
     --H: min(clamp(480px, 36vw, 640px), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z))));
     --W: calc(var(--H) * var(--z) * var(--ratio));
     --P: calc(var(--H) * var(--z) * var(--scene));
@@ -326,7 +326,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
   .ph-full.f3 .ph-edge { display: block; position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--W) - 2px); background: var(--edge) 0 0 / 100% 100% no-repeat; }
   .ph-full.f3::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(90deg, color-mix(in srgb, var(--top) 72%, transparent) 0, color-mix(in srgb, var(--top) 55%, transparent) calc(100% - var(--P) - 160px), transparent calc(100% - var(--P) - 24px)); }
-  .ph-full.f3 .ph-in { width: 100%; padding: 48px 0 48px calc(var(--tl) - var(--gut)); }
+  .ph-full.f3 .ph-in { width: 100%; padding: 48px 0 48px var(--tl); }
   .ph-full.f3 .ph-txt { width: min(620px, calc(100% - var(--P) - 56px)); padding: 0; }
   .ph-full.f3 .crumbs a { background: color-mix(in srgb, #FFFFFF 78%, transparent); }
   .ph-pano.f3 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); }
@@ -337,7 +337,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
 }
 @media (min-width: 1420px) {
   .ph-full.f4 {
-    --tl: max(calc(var(--gut) + 48px), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
+    --tl: max(var(--pad-x), calc((100vw - var(--wrap)) / 2 + var(--pad-x)));
     --H: min(clamp(480px, 36vw, 640px), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z))));
     --W: calc(var(--H) * var(--z) * var(--ratio));
     --P: calc(var(--H) * var(--z) * var(--scene));
@@ -349,7 +349,7 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
   .ph-full.f4 .ph-edge { display: block; position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--W) - 2px); background: var(--edge) 0 0 / 100% 100% no-repeat; }
   .ph-full.f4::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(90deg, color-mix(in srgb, var(--top) 72%, transparent) 0, color-mix(in srgb, var(--top) 55%, transparent) calc(100% - var(--P) - 160px), transparent calc(100% - var(--P) - 24px)); }
-  .ph-full.f4 .ph-in { width: 100%; padding: 48px 0 48px calc(var(--tl) - var(--gut)); }
+  .ph-full.f4 .ph-in { width: 100%; padding: 48px 0 48px var(--tl); }
   .ph-full.f4 .ph-txt { width: min(620px, calc(100% - var(--P) - 56px)); padding: 0; }
   .ph-full.f4 .crumbs a { background: color-mix(in srgb, #FFFFFF 78%, transparent); }
   .ph-pano.f4 .ph-art picture { -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .35) 22%, #000 39%); }
@@ -887,3 +887,37 @@ section > .wrap > h2:first-child, .faq-in > h2, .ql > .wrap > h2, .others > .wra
   .faq summary::after { right: 14px; }
   .faq-a { padding: 0 20px 22px; }
 }
+
+/* Client, 2026-12-21. The logo has no pill behind it. Header photos are plain rectangles
+   that take the full width: no rounded corners, no canvas showing around them. Sections
+   below keep their rounded panels. */
+.mark { background: none; padding: 0; height: auto; }
+.mark img { height: 44px; }
+main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
+.ph-full { padding-top: 0; }
+.ph-full .ph-art { margin: 0; border-radius: 0; }
+.pf-pic { border-radius: 0; }
+.tiles-sec { margin-top: var(--gut) !important; }
+/* Team panorama (home, Meyrin, team): the people stand lower, with open sky above their
+   heads, so they are not close to the navigation. The photo is anchored to the bottom of
+   the header, slightly zoomed (its lower edge is cropped), and its sky fades upward into the
+   header ground. On the home the header fills the screen under the navigation, so the
+   tiles only appear on scroll. */
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.f3 {
+    --H: clamp(480px, 36vw, 640px);
+    --Hp: min(calc(var(--H) * .9), calc((100vw - var(--tl) - 500px) / (var(--scene) * var(--z))));
+    --W: calc(var(--Hp) * var(--z) * var(--ratio));
+    --P: calc(var(--Hp) * var(--z) * var(--scene));
+    min-height: var(--H);
+  }
+  .ph-full.ph-pano.hero5-home { --H: max(520px, calc(100svh - var(--hh))); }
+  .ph-full.ph-pano.f3 .ph-art { height: calc(var(--Hp) * var(--z)); bottom: calc((1 - var(--z)) * var(--Hp));
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 5%); mask: linear-gradient(to bottom, transparent 0, #000 5%); }
+  .ph-full.ph-pano.hero5-home { --Hp: min(calc(var(--H) * .9), calc((100vw - var(--tl) - 440px) / (var(--scene) * var(--z)))); }
+}
+/* No fade over anything visible (client, 2026-12-21). Wall photos fill the header edge to
+   edge, so they need no top fade at all. On the team panorama the fade stays inside the
+   top 5% of the photo, which is plain white sky, above the mountain and the heads. */
+.ph-full:not(.ph-pano) .ph-art { -webkit-mask: none !important; mask: none !important; }
+@media (max-width: 600px) { .mark img { height: 36px; } }

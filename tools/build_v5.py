@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DST = ROOT / "v4", ROOT / "v5"
 BASE = "/site-cabinetmeyrin-v4"
-VER = "5.2.1"
+VER = "5.3.0"
 
 if DST.exists():
     # keep the hand-written v5 stylesheet and script, rebuild everything else
@@ -97,7 +97,7 @@ def cover_hero(soup, hero, lang):
     hero.clear()
     hero["class"] = ["hero", "hero5", "ph", "ph-full", "ph-pano", fit_class(1.488)] + (["hero5-team"] if is_team else ["hero5-home"])
     # the group stands from 40.5% of the photo to its right edge
-    hero["style"] = "--scene: 1.488; --ratio: 2.5; --top: #F9F7F5; --z: 1; --zy: 0.5; --ar-t: 2.4; --ar-m: 1.5"
+    hero["style"] = "--scene: 1.488; --ratio: 2.5; --top: #F9F7F5; --z: 1.1; --zy: 0.5; --ar-t: 2.4; --ar-m: 1.5"
     art = soup.new_tag("div", attrs={"class": "ph-art"})
     art.append(pic)
     hero.append(art)
