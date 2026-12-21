@@ -925,3 +925,16 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
 /* home: the practices section under the tiles */
 .locs { padding: 72px 0; }
 .locs h2 { margin-bottom: 32px; }
+
+/* Staff portraits (client, 2026-12-21): a circle with no outline and no card around it,
+   the name centred underneath, as in version 4. Section panels keep their rounded corners. */
+.tc a, .team-sec .tc a, .person a { padding: 0; background: none; border-radius: 0; align-items: center; text-align: center; }
+.tc-pic, .person .disc { width: min(100%, 220px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; }
+.person .disc { margin-bottom: 14px; }
+.tc-name, .tc-role, .tc-study { margin-inline: 0; }
+.tc-name { margin-top: 18px; }
+.person-name, .person-role { padding: 0; }
+.tc-grid { row-gap: 40px; }
+.ql-pic { border-radius: 50%; }
+.pf-pic { aspect-ratio: 1; width: min(100%, 420px); margin: 0 auto; border-radius: 50%; }
+@media (max-width: 900px) { .pf-pic { max-height: none; width: min(70%, 300px); margin: 24px auto 0; } .tc-grid { row-gap: 28px; } }
