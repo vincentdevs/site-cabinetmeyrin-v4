@@ -984,3 +984,44 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
   .ph-full.ph-pano.hero5-home .lead { font-size: clamp(17px, 1.3vw, 19px); }
   .ph-full.ph-pano.hero5-home .acts { margin-top: 36px; }
 }
+
+
+/* Approach cards: an icon beside the title, text underneath on the icon's left edge.
+   Client, 2026-12-21: the tick alone above a large empty space looked poor. */
+.ap-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 18px; row-gap: 20px; align-items: center; align-content: start; min-height: 0; }
+.ap-item::before { order: 0; grid-column: 1; grid-row: 1; width: 52px; height: 52px; background-size: 26px; }
+.ap-item dt { order: 0; grid-column: 2; grid-row: 1; margin: 0; padding: 0; }
+.ap-item dd { order: 0; grid-column: 1 / -1; grid-row: 2; margin: 0; }
+.ap-item:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B3A67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.400-7.500 10-7.500 10z'/%3E%3C/svg%3E"); }
+.ap-item:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B3A67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6zM9 12l2.200 2.200L15.200 10'/%3E%3C/svg%3E"); }
+.ap-item:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B3A67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.500 19c0-3 2.500-5 5.500-5s5.500 2 5.500 5M16 5.200a3 3 0 0 1 0 5.600M17.500 14.300c1.800.7 3 2.400 3 4.700'/%3E%3C/svg%3E"); }
+.ap-item:nth-child(4)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B3A67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 9 12 4.500 21.500 9 12 13.500zM6.500 11.200V16c1.500 1.400 3.400 2 5.500 2s4-.6 5.500-2v-4.800M21.500 9v5'/%3E%3C/svg%3E"); }
+
+/* Team panorama, cover framing (client reference, 2026-12-21): the photo fills the whole
+   header, top to bottom and edge to edge, with no empty band above or beside it. The
+   header height follows the photo so the team keeps a fixed share of the width. */
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.f3 {
+    --share: .58;
+    --H: clamp(440px, calc(var(--share) * 100vw / (var(--scene) * var(--z))), 640px);
+    --Hp: var(--H);
+  }
+  .ph-full.ph-pano.hero5-home {
+    --share: .64;
+    --H: clamp(440px, calc(var(--share) * 100vw / (var(--scene) * var(--z))), max(440px, calc(100svh - var(--hh))));
+    --Hp: var(--H);
+  }
+  .ph-full.ph-pano.hero5-home .ph-txt { width: min(640px, calc(100% - var(--P) - 8px)); }
+  .ph-full.ph-pano.hero5-home h2.hero-title { font-size: clamp(38px, 3.3vw, 60px); }
+  .ph-full.ph-pano.hero5-home .lead { font-size: clamp(16.5px, 1.2vw, 19px); }
+  .ph-full.ph-pano.hero5-home .acts { margin-top: 30px; }
+}
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.f3 { --sh: 0px; }
+  .ph-full.ph-pano.hero5-home { --sh: clamp(0px, calc((100vw - 1500px) / 2), 170px); }
+  .ph-full.ph-pano.f3 .ph-txt,
+  .ph-full.ph-pano.hero5-home .ph-txt { margin-left: calc(-1 * var(--sh)); width: min(640px, calc(100vw - var(--P) - var(--tl) + var(--sh) - 12px)); }
+}
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.hero5-home h2.hero-title { max-width: none; font-size: clamp(36px, 3vw, 58px); }
+}
