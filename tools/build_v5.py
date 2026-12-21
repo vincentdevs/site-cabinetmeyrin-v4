@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # when the client asked for the new version at the address already in use).
 SRC, DST = ROOT / "src-v4", ROOT / "v5"
 BASE = "/site-cabinetmeyrin-v4"
-VER = "5.6.0"
+VER = "5.7.0"
 
 if DST.exists():
     # keep the hand-written v5 stylesheet and script, rebuild everything else
