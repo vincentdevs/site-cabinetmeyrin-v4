@@ -1183,3 +1183,42 @@ main > .tiles-sec { margin: 0 !important; padding: var(--gut); }
   .tile { padding: 18px 22px; gap: 4px; }
   .tile-ico { width: 48px; height: 48px; }
 }
+
+/* All photo headers follow the home header (client, 2026-12-21): the header fills the screen
+   under the navigation (never shorter than 440px), the subheadline is a little larger, the
+   buttons sit a little higher and the photo covers the header, on every page and language.
+   --Hf is the header height; --H stays the height of the photo, capped so the text keeps its
+   room. A header whose text needs more room than the screen offers grows, nothing is cut. */
+@media (min-width: 1000px) { .ph-full.f1:not(.ph-pano) { --Hf: max(440px, calc(100svh - var(--hdr, var(--hh)))); --H: min(var(--Hf), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z)))); min-height: var(--Hf); } }
+@media (min-width: 1120px) { .ph-full.f2:not(.ph-pano) { --Hf: max(440px, calc(100svh - var(--hdr, var(--hh)))); --H: min(var(--Hf), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z)))); min-height: var(--Hf); } }
+@media (min-width: 1240px) { .ph-full.f3:not(.ph-pano) { --Hf: max(440px, calc(100svh - var(--hdr, var(--hh)))); --H: min(var(--Hf), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z)))); min-height: var(--Hf); } }
+@media (min-width: 1420px) { .ph-full.f4:not(.ph-pano) { --Hf: max(440px, calc(100svh - var(--hdr, var(--hh)))); --H: min(var(--Hf), calc((100vw - var(--gut) - var(--tl) - 520px) / (var(--scene) * var(--z)))); min-height: var(--Hf); } }
+/* The team panorama pages (team, Meyrin) are built exactly like the home header. */
+@media (min-width: 1240px) {
+  .ph-full.ph-pano.f3:not(.hero5-home) {
+    --H: max(440px, calc(100svh - var(--hdr, var(--hh))));
+    --Hp: clamp(calc(100vw / (var(--ratio) * var(--z))), var(--H), calc(.58 * 100vw / (var(--scene) * var(--z))));
+    min-height: var(--H);
+  }
+  .ph-full .lead { font-size: clamp(17.5px, 1.27vw, 20px); margin-top: 30px; }
+  .ph-full:not(.hero5-home) .acts { margin-top: 58px; }
+  .ph-full.ph-pano .acts { flex-wrap: nowrap; }
+  .ph-full:not(.hero5-home) h1:not(.kw) { font-size: min(clamp(38px, 8.6cqw, 62px), clamp(42px, 3.5vw, 68px)); }
+  .ph-full.ph-pano.hero5-home .lead { margin-top: 30px; }
+  .ph-full.ph-pano.hero5-home .acts { margin-top: 58px; }
+}
+@media (min-width: 1240px) and (max-height: 700px) {
+  .ph-full .lead { margin-top: 20px; }
+  .ph-full .acts { margin-top: 38px; }
+}
+@media (max-width: 1239px) {
+  .ph-full .lead { font-size: 19px; }
+  .ph-full.ph-pano .acts { margin-top: 22px; }
+  .ph-full.ph-pano:not(.hero5-home) { display: flex; flex-direction: column; min-height: calc(100svh - var(--hdr, var(--hh))); padding-top: 0; }
+  .ph-full.ph-pano:not(.hero5-home) .ph-art { flex: 1 1 auto; aspect-ratio: auto; min-height: 42vw; margin: 0; border-radius: 0; }
+  .ph-full.ph-pano:not(.hero5-home) .ph-art picture, .ph-full.ph-pano:not(.hero5-home) .ph-art img { position: absolute; inset: 0; }
+}
+@media (max-width: 700px) {
+  .ph-full.ph-pano .ph-art { min-height: calc(100vw / 2.05); }
+  .ph-full.ph-pano .ph-art img { object-position: 100% 0; }
+}
