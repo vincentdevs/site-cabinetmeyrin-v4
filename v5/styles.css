@@ -1025,3 +1025,7 @@ main > .ph, main > .pf, main > .hero { margin: 0; border-radius: 0; }
 @media (min-width: 1240px) {
   .ph-full.ph-pano.hero5-home h2.hero-title { max-width: none; font-size: clamp(36px, 3vw, 58px); }
 }
+
+/* Round portraits never touch (client, 2026-12-21): each keeps clear air on both sides. */
+.tc-pic, .person .disc { width: min(calc(100% - 36px), 200px); }
+@media (max-width: 700px) { .tc-pic, .person .disc { width: min(calc(100% - 28px), 180px); } }
