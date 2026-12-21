@@ -1173,3 +1173,13 @@ main > .tiles-sec { margin: 0 !important; padding: var(--gut); }
 @media (max-width: 1100px) { main > .tiles-sec { padding: 10px var(--gut) var(--gut); } }
 .tile-v { text-wrap: balance; }
 @media (min-width: 1101px) { .tile-v { font-size: clamp(20px, 1.6vw, 26px); } }
+
+/* Phones (client, 2026-12-21): the team photo is never cropped from the top, so there is
+   open space above the tallest head (the box is at most 2.05 times wider than tall, the
+   photo itself is 2.49), and the info cards are a little shorter. */
+@media (max-width: 700px) {
+  .ph-full.ph-pano.hero5-home .ph-art { min-height: calc(100vw / 2.05); }
+  .ph-full.ph-pano.hero5-home .ph-art img { object-position: 100% 0; }
+  .tile { padding: 18px 22px; gap: 4px; }
+  .tile-ico { width: 48px; height: 48px; }
+}
